@@ -14,7 +14,9 @@ std::vector<double> Simulation::runSimulation(Rocket& rocket, double dt, double 
     for (double t = 0.0; t <= totalTime; t += dt)
     {
         double thrust = computeThrust(rocket);
-        double accel = (thrust - gravityConstant * rocket.mass) / rocket.mass;
+        double accel = (thrust - gravityConstant * rocket.totalMass) / rocket.totalMass;
+
+        // Euler's Formula
         rocket.velocity += accel * dt;
         rocket.altitude += rocket.velocity;
 

@@ -9,6 +9,9 @@ MainWindow::MainWindow(QWidget *parent)
     , ui(new Ui::MainWindow)
 {
     ui->setupUi(this);
+
+    timer = new QTimer(this);
+    connect(timer, &QTimer::timeout, this, &MainWindow::updateSimulation);
 }
 
 
@@ -20,27 +23,42 @@ MainWindow::~MainWindow()
 
 void MainWindow::on_runButton_clicked()
 {
-    Rocket rocket;
+    simulation.reset();
 
     // read user inputs
+    Rocket& rocket = simulation.getRocket();
     rocket.airPressure = ui->inputAirPressure->text().toDouble();
     rocket.waterVolume = ui->inputWaterVolume->text().toDouble();
     rocket.nozzleDiameter = ui->inputNozzleDiameter->text().toDouble();
 
-    // run simulation
-    std::vector<double> altitudes = simulation.runSimulation(rocket);
+    timer->start(50);
+}
 
-    // Post Processing
-    double finalAltitude = altitudes.back();
 
-    // display results
-    ui->outputLabel->setText("Final Altitude = " + QString::number(finalAltitude, 'f', 2) + " m");
-    ui->outputAltitude->setText(QString::number(finalAltitude, 'f', 2) + " m");
+void MainWindow::updateSimulation()
+{
+    static double simulationTime = 0.0;
+    double simulationTimeStep = 0.01;
+
+    simulation.step(simulationTimeStep);
+    simulationTime += simulationTimeStep;
+
+    const Rocket& rocket = simulation.getRocket();
+
+    ui->outputAltitude->setText(QString::number(rocket.altitude, 'f', 2) + " m");
+
+    if (rocket.altitude <= 0.0 && simulationTime > 0)
+    {
+        timer->stop();
+        ui->outputLabel->setText("Rocket landed!");
+    }
 }
 
 
 void MainWindow::on_resetButton_clicked()
 {
+    timer->stop();
+
     ui->inputAirPressure->setValue(0);
     ui->inputWaterVolume->setValue(0);
     ui->inputNozzleDiameter->setValue(0);

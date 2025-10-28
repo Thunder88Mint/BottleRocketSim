@@ -5,6 +5,9 @@
 #include "simulation.hpp"
 #include <QTimer>
 
+#include <QGraphicsScene>
+#include <QGraphicsPixmapItem>
+
 
 namespace Ui {
 class MainWindow;
@@ -32,6 +35,11 @@ private:
     Ui::MainWindow *ui;
     Simulation simulation;
     QTimer *timer;
+
+
+    QGraphicsScene *scene;
+    QGraphicsPixmapItem *rocketItem;
+    double rocketY;
 
 
 };

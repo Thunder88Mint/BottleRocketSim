@@ -116,58 +116,6 @@
      </layout>
     </widget>
    </widget>
-   <widget class="QLabel" name="label_4">
-    <property name="geometry">
-     <rect>
-      <x>560</x>
-      <y>490</y>
-      <width>49</width>
-      <height>16</height>
-     </rect>
-    </property>
-    <property name="text">
-     <string>Altitude</string>
-    </property>
-   </widget>
-   <widget class="QLabel" name="outputAltitude">
-    <property name="geometry">
-     <rect>
-      <x>560</x>
-      <y>520</y>
-      <width>91</width>
-      <height>16</height>
-     </rect>
-    </property>
-    <property name="text">
-     <string>0 m</string>
-    </property>
-   </widget>
-   <widget class="QLabel" name="label_6">
-    <property name="geometry">
-     <rect>
-      <x>410</x>
-      <y>490</y>
-      <width>49</width>
-      <height>16</height>
-     </rect>
-    </property>
-    <property name="text">
-     <string>Speed</string>
-    </property>
-   </widget>
-   <widget class="QLabel" name="outputSpeed">
-    <property name="geometry">
-     <rect>
-      <x>410</x>
-      <y>520</y>
-      <width>49</width>
-      <height>16</height>
-     </rect>
-    </property>
-    <property name="text">
-     <string>0 m/s</string>
-    </property>
-   </widget>
    <widget class="QLabel" name="label_8">
     <property name="geometry">
      <rect>
@@ -272,32 +220,6 @@
     </property>
     <property name="text">
      <string>Display</string>
-    </property>
-   </widget>
-   <widget class="QLabel" name="label_22">
-    <property name="geometry">
-     <rect>
-      <x>300</x>
-      <y>490</y>
-      <width>49</width>
-      <height>16</height>
-     </rect>
-    </property>
-    <property name="text">
-     <string>Time</string>
-    </property>
-   </widget>
-   <widget class="QLabel" name="outputCurrentTime">
-    <property name="geometry">
-     <rect>
-      <x>280</x>
-      <y>520</y>
-      <width>91</width>
-      <height>16</height>
-     </rect>
-    </property>
-    <property name="text">
-     <string>0 sec</string>
     </property>
    </widget>
    <widget class="QGroupBox" name="groupBox_2">
@@ -513,22 +435,70 @@
       <x>430</x>
       <y>110</y>
       <width>631</width>
-      <height>371</height>
+      <height>441</height>
      </rect>
     </property>
    </widget>
+   <widget class="QWidget" name="gridLayoutWidget_5">
+    <property name="geometry">
+     <rect>
+      <x>120</x>
+      <y>490</y>
+      <width>160</width>
+      <height>51</height>
+     </rect>
+    </property>
+    <layout class="QGridLayout" name="gridLayout_5">
+     <item row="1" column="1">
+      <widget class="QLabel" name="outputSpeed">
+       <property name="text">
+        <string>0 m/s</string>
+       </property>
+      </widget>
+     </item>
+     <item row="0" column="1">
+      <widget class="QLabel" name="label_6">
+       <property name="text">
+        <string>Speed</string>
+       </property>
+      </widget>
+     </item>
+     <item row="1" column="0">
+      <widget class="QLabel" name="outputCurrentTime">
+       <property name="text">
+        <string>0 sec</string>
+       </property>
+      </widget>
+     </item>
+     <item row="0" column="0">
+      <widget class="QLabel" name="label_22">
+       <property name="text">
+        <string>Time</string>
+       </property>
+      </widget>
+     </item>
+     <item row="0" column="2">
+      <widget class="QLabel" name="label_4">
+       <property name="text">
+        <string>Altitude</string>
+       </property>
+      </widget>
+     </item>
+     <item row="1" column="2">
+      <widget class="QLabel" name="outputAltitude">
+       <property name="text">
+        <string>0 m</string>
+       </property>
+      </widget>
+     </item>
+    </layout>
+   </widget>
    <zorder>graphicsViewRocket</zorder>
    <zorder>inputPanel</zorder>
-   <zorder>label_4</zorder>
-   <zorder>outputAltitude</zorder>
-   <zorder>label_6</zorder>
-   <zorder>outputSpeed</zorder>
    <zorder>label_8</zorder>
    <zorder>groupBox</zorder>
    <zorder>label_2</zorder>
    <zorder>outputLabel</zorder>
-   <zorder>label_22</zorder>
-   <zorder>outputCurrentTime</zorder>
    <zorder>groupBox_2</zorder>
    <zorder>pushButton</zorder>
    <zorder>doubleSpinBox</zorder>
@@ -537,6 +507,7 @@
    <zorder>simulationSpeedSlider</zorder>
    <zorder>label_34</zorder>
    <zorder>groupBox_3</zorder>
+   <zorder>gridLayoutWidget_5</zorder>
   </widget>
   <widget class="QMenuBar" name="menubar">
    <property name="geometry">

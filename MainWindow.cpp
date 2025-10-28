@@ -1,7 +1,8 @@
 #include "MainWindow.hpp"
 #include "ui_MainWindow.h"
 #include "rocket.hpp"
-#include <vector>
+#include <QPixmap>
+#include <QTimer>
 
 
 MainWindow::MainWindow(QWidget *parent)
@@ -15,6 +16,29 @@ MainWindow::MainWindow(QWidget *parent)
 
     connect(ui->simulationSpeedSlider, &QSlider::valueChanged,
             this, &MainWindow::on_simulationSpeedSlider_valueChanged);
+
+
+
+
+
+
+
+    // --- Set up scene ---
+    scene = new QGraphicsScene(this);
+    ui->graphicsViewRocket->setScene(scene);
+    scene->setSceneRect(0, 0, 200, 400);  // width x height (in pixels)
+
+    // --- Load rocket image ---
+    QPixmap rocketPixmap("bottleRocketImage.jpg");  // We'll add this file next
+    rocketPixmap = rocketPixmap.scaled(50, 100, Qt::KeepAspectRatio, Qt::SmoothTransformation);
+
+    rocketItem = new QGraphicsPixmapItem(rocketPixmap);
+    rocketItem->setPos(75, 300);  // starting position
+    scene->addItem(rocketItem);
+
+
+    rocketY = 300;
+    timer->start(50);  // update every 50 ms (~20 FPS)
 }
 
 
@@ -28,13 +52,15 @@ void MainWindow::on_runButton_clicked()
 {
     simulation.reset();
 
-    // read user inputs
+    // read user inputs for initilization
     Rocket& rocket = simulation.getRocket();
     rocket.airPressure = ui->inputAirPressure->text().toDouble();
     rocket.waterVolume = ui->inputWaterVolume->text().toDouble();
     rocket.nozzleDiameter = ui->inputNozzleDiameter->text().toDouble();
 
     timer->start(50);
+
+    ui->runButton->setText(QString("End Mission"));
 }
 
 
@@ -48,12 +74,18 @@ void MainWindow::updateSimulation()
 
     const Rocket& rocket = simulation.getRocket();
 
-    ui->outputAltitude->setText(QString::number(rocket.altitude, 'f', 1) + " m");
+    double altitude = rocket.altitude;
+    ui->outputAltitude->setText(QString::number(altitude, 'f', 1) + " m");
     ui->outputSpeed->setText(QString::number(rocket.velocity, 'f', 1) + " m/s");
     ui->outputCurrentTime->setText(QString::number(simulationTime, 'f', 1) + " sec");
     ui->outputWaterMass->setText(QString::number(rocket.waterVolume, 'f', 1) + " kg");
-    ui->outputWaterPercent->setText(QString::number(rocket.waterVolume / ui->inputWaterVolume->value(), 'f', 1) + " %");
+    ui->outputWaterPercent->setText(QString::number(rocket.waterVolume / ui->inputWaterVolume->value() * 100, 'f', 1) + " %");
     ui->outputAirPressure->setText(QString::number(rocket.airPressure, 'f', 1) + " Pa");
+
+
+    // Update Rocket Graphics position
+    double pixelY = 300 - altitude * 10;
+    rocketItem->setPos(75, pixelY);
 
 
     if (rocket.altitude <= 0.0 && simulationTime > 0)
@@ -92,3 +124,5 @@ void MainWindow::on_simulationSpeedSlider_valueChanged(int value)
         QString("Speed: x%1").arg(speedFactor, 0, 'f', 2)
         );
 }
+
+

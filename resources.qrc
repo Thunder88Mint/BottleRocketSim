@@ -1,0 +1,5 @@
+<RCC>
+    <qresource prefix="/images">
+        <file>bottleRocketImage.jpg</file>
+    </qresource>
+</RCC>

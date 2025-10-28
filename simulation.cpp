@@ -28,6 +28,7 @@ const Rocket& Simulation::getRocket() const
     return rocket;
 }
 
+
 Rocket& Simulation::getRocket()
 {
     return rocket;
@@ -37,27 +38,15 @@ Rocket& Simulation::getRocket()
 
 
 
-// std::vector<double> Simulation::runSimulation(Rocket& rocket, double dt, double totalTime)
-// {
-//     std::vector<double> altitudeHistory;
-//     rocket.reset();
 
-//     double gravityConstant = 9.81;
 
-//     for (double t = 0.0; t <= totalTime; t += dt)
-//     {
-//         double thrust = computeThrust(rocket);
-//         double accel = (thrust - gravityConstant * rocket.totalMass) / rocket.totalMass;
 
-//         // Euler's Formula
-//         rocket.velocity += accel * dt;
-//         rocket.altitude += rocket.velocity;
 
-//         altitudeHistory.push_back(rocket.altitude);
-//     }
 
-//     return altitudeHistory;
-// }
+
+
+
+
 
 
 

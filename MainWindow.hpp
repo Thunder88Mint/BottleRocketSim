@@ -17,11 +17,13 @@ public:
     explicit MainWindow(QWidget *parent = nullptr);
     ~MainWindow();
 
-    void updateSimulation();
+
 
 private slots:
     void on_runButton_clicked();
     void on_resetButton_clicked();
+    void updateSimulation();
+    void on_simulationSpeedSlider_valueChanged(int value);
 
 
 

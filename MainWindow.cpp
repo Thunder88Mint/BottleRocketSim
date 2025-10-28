@@ -12,6 +12,9 @@ MainWindow::MainWindow(QWidget *parent)
 
     timer = new QTimer(this);
     connect(timer, &QTimer::timeout, this, &MainWindow::updateSimulation);
+
+    connect(ui->simulationSpeedSlider, &QSlider::valueChanged,
+            this, &MainWindow::on_simulationSpeedSlider_valueChanged);
 }
 
 
@@ -65,4 +68,21 @@ void MainWindow::on_resetButton_clicked()
 
     ui->outputLabel->setText("Waiting for launch...");
     ui->outputAltitude->setText("0 m");
+}
+
+
+void MainWindow::on_simulationSpeedSlider_valueChanged(int value)
+{
+    double baseInterval = 50.0; // ms
+    double speedFactor = static_cast<double>(value) / 100;
+    int newInterval = static_cast<int>(baseInterval / speedFactor);
+
+    if (timer->isActive())
+    {
+        timer->setInterval(newInterval);
+    }
+
+    ui->outputSimulationSpeedMultiplier->setText(
+        QString("Speed: x%1").arg(speedFactor, 0, 'f', 2)
+        );
 }

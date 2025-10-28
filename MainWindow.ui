@@ -20,7 +20,7 @@
       <x>20</x>
       <y>10</y>
       <width>321</width>
-      <height>151</height>
+      <height>211</height>
      </rect>
     </property>
     <property name="title">
@@ -36,15 +36,15 @@
       </rect>
      </property>
      <layout class="QGridLayout" name="gridLayout">
-      <item row="1" column="0">
-       <widget class="QLabel" name="label_11">
+      <item row="0" column="0">
+       <widget class="QLabel" name="label">
         <property name="text">
-         <string>Initial Water Volume</string>
+         <string>Initial Air Pressure:</string>
         </property>
        </widget>
       </item>
-      <item row="1" column="1">
-       <widget class="QDoubleSpinBox" name="inputWaterVolume"/>
+      <item row="2" column="1">
+       <widget class="QDoubleSpinBox" name="inputNozzleDiameter"/>
       </item>
       <item row="2" column="0">
        <widget class="QLabel" name="label_10">
@@ -53,18 +53,65 @@
         </property>
        </widget>
       </item>
-      <item row="2" column="1">
-       <widget class="QDoubleSpinBox" name="inputNozzleDiameter"/>
-      </item>
-      <item row="0" column="0">
-       <widget class="QLabel" name="label">
-        <property name="text">
-         <string>Initial Air Pressure:</string>
-        </property>
-       </widget>
+      <item row="1" column="1">
+       <widget class="QDoubleSpinBox" name="inputWaterVolume"/>
       </item>
       <item row="0" column="1">
        <widget class="QDoubleSpinBox" name="inputAirPressure"/>
+      </item>
+      <item row="1" column="0">
+       <widget class="QLabel" name="label_11">
+        <property name="text">
+         <string>Initial Water Volume</string>
+        </property>
+       </widget>
+      </item>
+      <item row="1" column="2">
+       <widget class="QLabel" name="label_17">
+        <property name="text">
+         <string>m^3</string>
+        </property>
+       </widget>
+      </item>
+      <item row="0" column="2">
+       <widget class="QLabel" name="label_21">
+        <property name="text">
+         <string>Pa</string>
+        </property>
+       </widget>
+      </item>
+      <item row="2" column="2">
+       <widget class="QLabel" name="label_18">
+        <property name="text">
+         <string>m</string>
+        </property>
+       </widget>
+      </item>
+     </layout>
+    </widget>
+    <widget class="QWidget" name="horizontalLayoutWidget">
+     <property name="geometry">
+      <rect>
+       <x>20</x>
+       <y>150</y>
+       <width>281</width>
+       <height>51</height>
+      </rect>
+     </property>
+     <layout class="QHBoxLayout" name="horizontalLayout_2">
+      <item>
+       <widget class="QPushButton" name="resetButton">
+        <property name="text">
+         <string>RESET</string>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QPushButton" name="runButton">
+        <property name="text">
+         <string>LAUNCH</string>
+        </property>
+       </widget>
       </item>
      </layout>
     </widget>
@@ -108,7 +155,7 @@
      <string>Speed</string>
     </property>
    </widget>
-   <widget class="QLabel" name="label_7">
+   <widget class="QLabel" name="outputSpeed">
     <property name="geometry">
      <rect>
       <x>410</x>
@@ -156,24 +203,17 @@
       </rect>
      </property>
      <layout class="QGridLayout" name="gridLayout_2">
-      <item row="0" column="1">
-       <widget class="QLabel" name="label_12">
+      <item row="1" column="1">
+       <widget class="QLabel" name="outputWaterPercent">
         <property name="text">
          <string>0</string>
         </property>
        </widget>
       </item>
-      <item row="0" column="2">
-       <widget class="QLabel" name="label_17">
+      <item row="0" column="1">
+       <widget class="QLabel" name="outputWaterMass">
         <property name="text">
-         <string>kg</string>
-        </property>
-       </widget>
-      </item>
-      <item row="0" column="0">
-       <widget class="QLabel" name="label_9">
-        <property name="text">
-         <string>Water Mass</string>
+         <string>0</string>
         </property>
        </widget>
       </item>
@@ -191,83 +231,22 @@
         </property>
        </widget>
       </item>
-      <item row="3" column="0">
-       <widget class="QLabel" name="label_15">
-        <property name="text">
-         <string>Fuel Air</string>
-        </property>
-       </widget>
-      </item>
-      <item row="1" column="1">
-       <widget class="QLabel" name="label_14">
-        <property name="text">
-         <string>0</string>
-        </property>
-       </widget>
-      </item>
       <item row="2" column="1">
-       <widget class="QLabel" name="label_20">
+       <widget class="QLabel" name="outputAirPressure">
         <property name="text">
          <string>0</string>
         </property>
        </widget>
       </item>
-      <item row="3" column="1">
-       <widget class="QLabel" name="label_16">
+      <item row="0" column="0">
+       <widget class="QLabel" name="label_9">
         <property name="text">
-         <string>0</string>
-        </property>
-       </widget>
-      </item>
-      <item row="1" column="2">
-       <widget class="QLabel" name="label_18">
-        <property name="text">
-         <string>%</string>
-        </property>
-       </widget>
-      </item>
-      <item row="2" column="2">
-       <widget class="QLabel" name="label_21">
-        <property name="text">
-         <string>Pa</string>
-        </property>
-       </widget>
-      </item>
-      <item row="3" column="2">
-       <widget class="QLabel" name="label_19">
-        <property name="text">
-         <string>%</string>
+         <string>Water Mass</string>
         </property>
        </widget>
       </item>
      </layout>
     </widget>
-   </widget>
-   <widget class="QWidget" name="horizontalLayoutWidget">
-    <property name="geometry">
-     <rect>
-      <x>20</x>
-      <y>170</y>
-      <width>321</width>
-      <height>51</height>
-     </rect>
-    </property>
-    <layout class="QHBoxLayout" name="horizontalLayout_2">
-     <item>
-      <widget class="QPushButton" name="resetButton">
-       <property name="text">
-        <string>RESET</string>
-       </property>
-      </widget>
-     </item>
-     <item>
-      <widget class="QPushButton" name="runButton">
-       <property name="text">
-        <string>LAUNCH</string>
-       </property>
-      </widget>
-     </item>
-    </layout>
    </widget>
    <widget class="QLabel" name="label_2">
     <property name="geometry">
@@ -308,7 +287,7 @@
      <string>Time</string>
     </property>
    </widget>
-   <widget class="QLabel" name="outputAltitude_2">
+   <widget class="QLabel" name="outputCurrentTime">
     <property name="geometry">
      <rect>
       <x>280</x>
@@ -405,7 +384,7 @@
    <widget class="QPushButton" name="pushButton">
     <property name="geometry">
      <rect>
-      <x>700</x>
+      <x>590</x>
       <y>10</y>
       <width>80</width>
       <height>24</height>
@@ -438,47 +417,11 @@
      <string>Set Angle</string>
     </property>
    </widget>
-   <widget class="QLabel" name="label_31">
-    <property name="geometry">
-     <rect>
-      <x>928</x>
-      <y>160</y>
-      <width>101</width>
-      <height>20</height>
-     </rect>
-    </property>
-    <property name="text">
-     <string>Advanced Settings</string>
-    </property>
-   </widget>
-   <widget class="QDoubleSpinBox" name="doubleSpinBox_2">
-    <property name="geometry">
-     <rect>
-      <x>981</x>
-      <y>180</y>
-      <width>81</width>
-      <height>25</height>
-     </rect>
-    </property>
-   </widget>
-   <widget class="QLabel" name="label_32">
-    <property name="geometry">
-     <rect>
-      <x>900</x>
-      <y>190</y>
-      <width>91</width>
-      <height>16</height>
-     </rect>
-    </property>
-    <property name="text">
-     <string>Simulation dt</string>
-    </property>
-   </widget>
    <widget class="QLabel" name="outputSimulationSpeedMultiplier">
     <property name="geometry">
      <rect>
-      <x>820</x>
-      <y>80</y>
+      <x>670</x>
+      <y>50</y>
       <width>41</width>
       <height>20</height>
      </rect>
@@ -490,8 +433,8 @@
    <widget class="QSlider" name="simulationSpeedSlider">
     <property name="geometry">
      <rect>
-      <x>640</x>
-      <y>80</y>
+      <x>500</x>
+      <y>50</y>
       <width>160</width>
       <height>16</height>
      </rect>
@@ -512,8 +455,8 @@
    <widget class="QLabel" name="label_34">
     <property name="geometry">
      <rect>
-      <x>498</x>
-      <y>80</y>
+      <x>400</x>
+      <y>50</y>
       <width>121</width>
       <height>20</height>
      </rect>
@@ -522,6 +465,78 @@
      <string>Simulation Speed</string>
     </property>
    </widget>
+   <widget class="QGroupBox" name="groupBox_3">
+    <property name="geometry">
+     <rect>
+      <x>810</x>
+      <y>0</y>
+      <width>261</width>
+      <height>101</height>
+     </rect>
+    </property>
+    <property name="title">
+     <string>Advanced Settings</string>
+    </property>
+    <widget class="QWidget" name="gridLayoutWidget_4">
+     <property name="geometry">
+      <rect>
+       <x>10</x>
+       <y>30</y>
+       <width>241</width>
+       <height>31</height>
+      </rect>
+     </property>
+     <layout class="QGridLayout" name="gridLayout_4">
+      <item row="0" column="1">
+       <widget class="QDoubleSpinBox" name="doubleSpinBox_2"/>
+      </item>
+      <item row="0" column="0">
+       <widget class="QLabel" name="label_32">
+        <property name="text">
+         <string>Simulation dt</string>
+        </property>
+       </widget>
+      </item>
+      <item row="0" column="2">
+       <widget class="QLabel" name="label_33">
+        <property name="text">
+         <string>sec</string>
+        </property>
+       </widget>
+      </item>
+     </layout>
+    </widget>
+   </widget>
+   <widget class="QGraphicsView" name="graphicsViewRocket">
+    <property name="geometry">
+     <rect>
+      <x>430</x>
+      <y>110</y>
+      <width>631</width>
+      <height>371</height>
+     </rect>
+    </property>
+   </widget>
+   <zorder>graphicsViewRocket</zorder>
+   <zorder>inputPanel</zorder>
+   <zorder>label_4</zorder>
+   <zorder>outputAltitude</zorder>
+   <zorder>label_6</zorder>
+   <zorder>outputSpeed</zorder>
+   <zorder>label_8</zorder>
+   <zorder>groupBox</zorder>
+   <zorder>label_2</zorder>
+   <zorder>outputLabel</zorder>
+   <zorder>label_22</zorder>
+   <zorder>outputCurrentTime</zorder>
+   <zorder>groupBox_2</zorder>
+   <zorder>pushButton</zorder>
+   <zorder>doubleSpinBox</zorder>
+   <zorder>label_30</zorder>
+   <zorder>outputSimulationSpeedMultiplier</zorder>
+   <zorder>simulationSpeedSlider</zorder>
+   <zorder>label_34</zorder>
+   <zorder>groupBox_3</zorder>
   </widget>
   <widget class="QMenuBar" name="menubar">
    <property name="geometry">

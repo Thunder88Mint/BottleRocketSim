@@ -48,7 +48,13 @@ void MainWindow::updateSimulation()
 
     const Rocket& rocket = simulation.getRocket();
 
-    ui->outputAltitude->setText(QString::number(rocket.altitude, 'f', 2) + " m");
+    ui->outputAltitude->setText(QString::number(rocket.altitude, 'f', 1) + " m");
+    ui->outputSpeed->setText(QString::number(rocket.velocity, 'f', 1) + " m/s");
+    ui->outputCurrentTime->setText(QString::number(simulationTime, 'f', 1) + " sec");
+    ui->outputWaterMass->setText(QString::number(rocket.waterVolume, 'f', 1) + " kg");
+    ui->outputWaterPercent->setText(QString::number(rocket.waterVolume / ui->inputWaterVolume->value(), 'f', 1) + " %");
+    ui->outputAirPressure->setText(QString::number(rocket.airPressure, 'f', 1) + " Pa");
+
 
     if (rocket.altitude <= 0.0 && simulationTime > 0)
     {

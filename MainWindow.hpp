@@ -5,6 +5,7 @@
 #include "simulation.hpp"
 #include <QTimer>
 
+
 namespace Ui {
 class MainWindow;
 }
@@ -31,6 +32,7 @@ private:
     Ui::MainWindow *ui;
     Simulation simulation;
     QTimer *timer;
+
 
 };
 

@@ -222,87 +222,6 @@
      <string>Display</string>
     </property>
    </widget>
-   <widget class="QGroupBox" name="groupBox_2">
-    <property name="geometry">
-     <rect>
-      <x>210</x>
-      <y>280</y>
-      <width>191</width>
-      <height>121</height>
-     </rect>
-    </property>
-    <property name="title">
-     <string>Summary</string>
-    </property>
-    <widget class="QWidget" name="gridLayoutWidget_3">
-     <property name="geometry">
-      <rect>
-       <x>10</x>
-       <y>30</y>
-       <width>160</width>
-       <height>80</height>
-      </rect>
-     </property>
-     <layout class="QGridLayout" name="gridLayout_3">
-      <item row="0" column="2">
-       <widget class="QLabel" name="label_25">
-        <property name="text">
-         <string>sec</string>
-        </property>
-       </widget>
-      </item>
-      <item row="0" column="0">
-       <widget class="QLabel" name="label_5">
-        <property name="text">
-         <string>Water is gone at: </string>
-        </property>
-       </widget>
-      </item>
-      <item row="1" column="0">
-       <widget class="QLabel" name="label_23">
-        <property name="text">
-         <string>Peak Height at</string>
-        </property>
-       </widget>
-      </item>
-      <item row="0" column="1">
-       <widget class="QLabel" name="label_24">
-        <property name="text">
-         <string>0</string>
-        </property>
-       </widget>
-      </item>
-      <item row="1" column="1">
-       <widget class="QLabel" name="label_26">
-        <property name="text">
-         <string>0</string>
-        </property>
-       </widget>
-      </item>
-      <item row="2" column="1">
-       <widget class="QLabel" name="label_27">
-        <property name="text">
-         <string>0</string>
-        </property>
-       </widget>
-      </item>
-      <item row="2" column="2">
-       <widget class="QLabel" name="label_28">
-        <property name="text">
-         <string>sec</string>
-        </property>
-       </widget>
-      </item>
-      <item row="1" column="2">
-       <widget class="QLabel" name="label_29">
-        <property name="text">
-         <string>m</string>
-        </property>
-       </widget>
-      </item>
-     </layout>
-    </widget>
-   </widget>
    <widget class="QPushButton" name="pushButton">
     <property name="geometry">
      <rect>
@@ -429,16 +348,6 @@
      </layout>
     </widget>
    </widget>
-   <widget class="QGraphicsView" name="graphicsViewRocket">
-    <property name="geometry">
-     <rect>
-      <x>430</x>
-      <y>110</y>
-      <width>631</width>
-      <height>441</height>
-     </rect>
-    </property>
-   </widget>
    <widget class="QWidget" name="gridLayoutWidget_5">
     <property name="geometry">
      <rect>
@@ -493,21 +402,39 @@
      </item>
     </layout>
    </widget>
-   <zorder>graphicsViewRocket</zorder>
-   <zorder>inputPanel</zorder>
-   <zorder>label_8</zorder>
-   <zorder>groupBox</zorder>
-   <zorder>label_2</zorder>
-   <zorder>outputLabel</zorder>
-   <zorder>groupBox_2</zorder>
-   <zorder>pushButton</zorder>
-   <zorder>doubleSpinBox</zorder>
-   <zorder>label_30</zorder>
-   <zorder>outputSimulationSpeedMultiplier</zorder>
-   <zorder>simulationSpeedSlider</zorder>
-   <zorder>label_34</zorder>
-   <zorder>groupBox_3</zorder>
-   <zorder>gridLayoutWidget_5</zorder>
+   <widget class="QTabWidget" name="tabWidget">
+    <property name="geometry">
+     <rect>
+      <x>410</x>
+      <y>100</y>
+      <width>671</width>
+      <height>451</height>
+     </rect>
+    </property>
+    <property name="currentIndex">
+     <number>0</number>
+    </property>
+    <widget class="QWidget" name="tab">
+     <attribute name="title">
+      <string>Graphics</string>
+     </attribute>
+     <widget class="QGraphicsView" name="graphicsViewRocket">
+      <property name="geometry">
+       <rect>
+        <x>20</x>
+        <y>10</y>
+        <width>591</width>
+        <height>401</height>
+       </rect>
+      </property>
+     </widget>
+    </widget>
+    <widget class="QWidget" name="tab_2">
+     <attribute name="title">
+      <string>Altitude vs Time Plot</string>
+     </attribute>
+    </widget>
+   </widget>
   </widget>
   <widget class="QMenuBar" name="menubar">
    <property name="geometry">

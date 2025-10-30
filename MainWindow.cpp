@@ -29,7 +29,7 @@ MainWindow::MainWindow(QWidget *parent)
     scene->setSceneRect(0, 0, 200, 400);  // width x height (in pixels)
 
     // --- Load rocket image ---
-    QPixmap rocketPixmap("bottleRocketImage.jpg");  // We'll add this file next
+    QPixmap rocketPixmap("bottleRocketImage.jpg");
     rocketPixmap = rocketPixmap.scaled(50, 100, Qt::KeepAspectRatio, Qt::SmoothTransformation);
 
     rocketItem = new QGraphicsPixmapItem(rocketPixmap);
@@ -57,6 +57,11 @@ void MainWindow::on_runButton_clicked()
     rocket.airPressure = ui->inputAirPressure->text().toDouble();
     rocket.waterVolume = ui->inputWaterVolume->text().toDouble();
     rocket.nozzleDiameter = ui->inputNozzleDiameter->text().toDouble();
+
+    // disable inputs
+    ui->inputAirPressure->setEnabled(false);
+    ui->inputWaterVolume->setEnabled(false);
+    ui->inputNozzleDiameter->setEnabled(false);
 
     timer->start(50);
 
@@ -100,6 +105,12 @@ void MainWindow::on_resetButton_clicked()
 {
     timer->stop();
 
+    // Enable inputs
+    ui->inputAirPressure->setEnabled(true);
+    ui->inputWaterVolume->setEnabled(true);
+    ui->inputNozzleDiameter->setEnabled(true);
+
+    // Reset inputs to 0
     ui->inputAirPressure->setValue(0);
     ui->inputWaterVolume->setValue(0);
     ui->inputNozzleDiameter->setValue(0);

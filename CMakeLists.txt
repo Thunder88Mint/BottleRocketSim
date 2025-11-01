@@ -15,11 +15,9 @@ SET(CMAKE_AUTORCC ON)
 add_library(${PROJECT_NAME}_lib)
 target_sources(${PROJECT_NAME}_lib
     PRIVATE
-        rocket.cpp
         simulation.cpp
         bottlerocket.cpp
     PUBLIC
-        rocket.hpp
         simulation.hpp
         irocket.h
         bottlerocket.hpp

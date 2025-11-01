@@ -84,6 +84,7 @@ double BottleRocket::getVelocity() const
 {
     return velocity;
 }
+
 double BottleRocket::getAcceleration() const
 {
     return acceleration;

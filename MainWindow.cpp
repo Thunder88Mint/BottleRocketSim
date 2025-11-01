@@ -1,8 +1,16 @@
 #include "MainWindow.hpp"
 #include "ui_MainWindow.h"
-#include "rocket.hpp"
+
 #include <QPixmap>
 #include <QTimer>
+
+#include "bottlerocket.hpp"
+
+
+MainWindow::~MainWindow()
+{
+    delete ui;
+}
 
 
 MainWindow::MainWindow(QWidget *parent)
@@ -38,54 +46,75 @@ MainWindow::MainWindow(QWidget *parent)
 
 
     rocketY = 300;
-    timer->start(50);  // update every 50 ms (~20 FPS)
+
 }
 
 
-MainWindow::~MainWindow()
+void MainWindow::on_rocketTypeSelector_currentIndexChange(int index)
 {
-    delete ui;
+    switch(index)
+    {
+    case 0: // Bottle Rocket
+        rocket = std::make_unique<BottleRocket>();
+        setupInputsForBottleRocket();
+        break;
+    }
+}
+
+
+void MainWindow::setupInputsForBottleRocket()
+{
+    ui->inputAirPressure->setVisible(true);
+    ui->inputWaterVolume->setVisible(true);
+    ui->inputNozzleDiameter->setVisible(true);
 }
 
 
 void MainWindow::on_runButton_clicked()
 {
-    simulation.reset();
-
-    // read user inputs for initilization
-    Rocket& rocket = simulation.getRocket();
-    rocket.airPressure = ui->inputAirPressure->text().toDouble();
-    rocket.waterVolume = ui->inputWaterVolume->text().toDouble();
-    rocket.nozzleDiameter = ui->inputNozzleDiameter->text().toDouble();
-
     // disable inputs
+    ui->rocketTypeSelector->setEnabled(false);
     ui->inputAirPressure->setEnabled(false);
     ui->inputWaterVolume->setEnabled(false);
     ui->inputNozzleDiameter->setEnabled(false);
+    // ui->runButton->setText(QString("Pause Mission"));
 
+
+    if (BottleRocket* bottleRocket = dynamic_cast<BottleRocket*>(rocket.get()))
+    {
+        bottleRocket->setAirPressure(ui->inputAirPressure->text().toDouble());
+        bottleRocket->setWaterVolume(ui->inputWaterVolume->text().toDouble());
+        bottleRocket->setNozzleDiameter(ui->inputNozzleDiameter->text().toDouble());
+    }
+
+
+    rocket->initialize();
+    simulation = std::make_unique<Simulation>(*rocket);
     timer->start(50);
 
-    ui->runButton->setText(QString("End Mission"));
 }
 
 
 void MainWindow::updateSimulation()
 {
     static double simulationTime = 0.0;
-    double simulationTimeStep = 0.01;
+    double simulationTimeStep = ui->inputSimulationTimeStep->text().toDouble();
 
-    simulation.step(simulationTimeStep);
+    simulation->step(simulationTimeStep);
     simulationTime += simulationTimeStep;
 
-    const Rocket& rocket = simulation.getRocket();
-
-    double altitude = rocket.altitude;
+    // update UI outputs
+    double altitude = rocket->getAltitude();
     ui->outputAltitude->setText(QString::number(altitude, 'f', 1) + " m");
-    ui->outputSpeed->setText(QString::number(rocket.velocity, 'f', 1) + " m/s");
+    ui->outputSpeed->setText(QString::number(rocket->getVelocity(), 'f', 1) + "m/s");
     ui->outputCurrentTime->setText(QString::number(simulationTime, 'f', 1) + " sec");
-    ui->outputWaterMass->setText(QString::number(rocket.waterVolume, 'f', 1) + " kg");
-    ui->outputWaterPercent->setText(QString::number(rocket.waterVolume / ui->inputWaterVolume->value() * 100, 'f', 1) + " %");
-    ui->outputAirPressure->setText(QString::number(rocket.airPressure, 'f', 1) + " Pa");
+
+    if (BottleRocket* bottleRocket = dynamic_cast<BottleRocket*>(rocket.get()))
+    {
+        ui->outputWaterMass->setText(QString::number(bottleRocket->getWaterMass(), 'f', 1) + " kg");
+        ui->outputWaterPercent->setText(QString::number(bottleRocket->getWaterVolume() / ui->inputWaterVolume->value() * 100, 'f', 1) + " %");
+        ui->outputAirPressure->setText(QString::number(bottleRocket->getAirPressure(), 'f', 1) + " Pa");
+    }
 
 
     // Update Rocket Graphics position
@@ -93,7 +122,7 @@ void MainWindow::updateSimulation()
     rocketItem->setPos(75, pixelY);
 
 
-    if (rocket.altitude <= 0.0 && simulationTime > 0)
+    if (altitude <= 0.0 && simulationTime > 0)
     {
         timer->stop();
         ui->outputLabel->setText("Rocket landed!");
@@ -135,5 +164,6 @@ void MainWindow::on_simulationSpeedSlider_valueChanged(int value)
         QString("Speed: x%1").arg(speedFactor, 0, 'f', 2)
         );
 }
+
 
 

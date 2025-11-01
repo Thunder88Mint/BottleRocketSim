@@ -17,9 +17,12 @@ target_sources(${PROJECT_NAME}_lib
     PRIVATE
         rocket.cpp
         simulation.cpp
+        bottlerocket.cpp
     PUBLIC
         rocket.hpp
         simulation.hpp
+        irocket.h
+        bottlerocket.hpp
 )
 target_compile_features(${PROJECT_NAME}_lib PRIVATE cxx_std_20)
 

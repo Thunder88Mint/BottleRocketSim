@@ -2,11 +2,13 @@
 #define MAINWINDOW_H
 
 #include <QMainWindow>
-#include "simulation.hpp"
 #include <QTimer>
+#include <memory>
 
 #include <QGraphicsScene>
 #include <QGraphicsPixmapItem>
+
+#include "simulation.hpp"
 
 
 namespace Ui {
@@ -22,25 +24,26 @@ public:
     ~MainWindow();
 
 
-
 private slots:
     void on_runButton_clicked();
     void on_resetButton_clicked();
     void updateSimulation();
     void on_simulationSpeedSlider_valueChanged(int value);
-
+    void on_rocketTypeSelector_currentIndexChange(int index);
 
 
 private:
     Ui::MainWindow *ui;
-    Simulation simulation;
-    QTimer *timer;
+    std::unique_ptr<Simulation> simulation;
+    std::unique_ptr<IRocket> rocket;
 
+    QTimer *timer;
 
     QGraphicsScene *scene;
     QGraphicsPixmapItem *rocketItem;
     double rocketY;
 
+    void setupInputsForBottleRocket();
 
 };
 

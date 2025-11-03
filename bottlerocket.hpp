@@ -25,22 +25,22 @@ public:
     void setWaterVolume(double volume);
     void setNozzleDiameter(double diameter);
 
-private:
+protected:
     // Inputs
-    double airPressure; // Pa
-    double waterVolume; // m^3
-    double nozzleDiameter; // m
-
-    // State Variables
-    double altitude; // m
-    double velocity; // m/s
-    double acceleration; // m/s^2
-    double totalMass; // kg
+    double airPressure{0}; // Pa
+    double waterVolume{0}; // m^3
+    double nozzleDiameter{0}; // m
 
     // Parameters
     const double bottleMass{0.06}; // kg
     const double bottleVolume{0.002}; // m^3 (2 L bottle)
     const double waterDensity{998}; // kg/m^3
+
+    // State Variables
+    double altitude{0}; // m
+    double velocity{0}; // m/s
+    double acceleration{0}; // m/s^2
+    double totalMass{0}; // kg
 
     // Helper Physics Functions
     double computeThrust() const;

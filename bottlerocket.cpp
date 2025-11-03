@@ -22,13 +22,16 @@ void BottleRocket::reset()
 
 void BottleRocket::setAirPressure(double pressure)
 {
+    if (pressure <= 0)
+    {
+        throw std::invalid_argument("Air pressure must be positive.");
+    }
     airPressure = pressure;
 }
 
 void BottleRocket::setWaterVolume(double volumeInLiters)
 {
-    double litersInMeter3{1000};
-    waterVolume = volumeInLiters / litersInMeter3;
+    waterVolume = volumeInLiters;
     totalMass = bottleMass + waterDensity * waterVolume;
 }
 
@@ -50,8 +53,8 @@ double BottleRocket::computeThrust() const
 {
     double waterVelocity{std::sqrt(2 * airPressure / waterDensity)}; // m/s
     const double pi = std::numbers::pi;
-    double nozzelArea{pi * nozzleDiameter * nozzleDiameter / 4}; // m2
-    double massFlowRate{waterDensity * waterVelocity * nozzelArea}; // kg/s
+    double nozzleArea{pi * nozzleDiameter * nozzleDiameter / 4}; // m2
+    double massFlowRate{waterDensity * waterVelocity * nozzleArea}; // kg/s
     return massFlowRate * waterVelocity; // N
 }
 

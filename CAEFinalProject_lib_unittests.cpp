@@ -127,6 +127,12 @@ TEST(bottleRocket, GivenNegativeNozzleDiameter_WhenInitializingRocket_ExpectErro
     EXPECT_ANY_THROW(bottleRocket.set_nozzle_diameter(setNozzleDiameter));
 }
 
+TEST(a,b)
+{
+    EXPECT_EQ(get_variable_sign(-8), -1);
+    EXPECT_EQ(get_variable_sign(12), 1);
+}
+
 TEST(bottleRocket, GivenBottleRocketWithPressurizedWater_WhenSteppingOnce_ExpectTimeUpdates)
 {
     // Given

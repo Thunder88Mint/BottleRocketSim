@@ -85,3 +85,6 @@ protected:
 };
 
 #endif // BOTTLEROCKET_HPP
+
+
+double get_variable_sign(const double var);

@@ -205,16 +205,7 @@ void BottleRocket::step(double dt)
     // update_air_gage_pressure(airMass);
 }
 
-// void BottleRocket::update_air_gage_pressure(double newAirMass)
-// {
-//     if (waterMass > 0)
-//     {
-//         double pressure1 = compute_abs_air_pressure();
-//         double volume1 = compute_water_volume();
-//         double volume2 =
-//         airGagePressure = pressure1 * volume1 / compute_water_volume();
-//     }
-// }
+
 
 
 

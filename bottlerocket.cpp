@@ -175,9 +175,14 @@ double BottleRocket::compute_bottle_crossSectional_area() const
     return compute_area_circle(bottleDiameter);
 }
 
+double BottleRocket::compute_atmosphereic_density() const
+{
+    return atmosphereicPressure / (gasConstant * atmosphereicTemperature);
+}
+
 double BottleRocket::compute_drag() const
 {
-    return - get_variable_sign(velocity) * 0.5 * dragCoeff * compute_air_density() * (velocity*velocity) * compute_bottle_crossSectional_area();
+    return - get_variable_sign(velocity) * 0.5 * dragCoeff * compute_atmosphereic_density() * (velocity*velocity) * compute_bottle_crossSectional_area();
 }
 
 double BottleRocket::compute_weight() const

@@ -54,12 +54,9 @@ protected:
     double waterMass{0}; // kg
     double airMass{0}; // kg
 
-    // void update_air_gage_pressure(double newAirMass);
-
     // Physics Functions
     double compute_air_volume() const;
     double compute_abs_air_pressure() const;
-    // double compute_air_mass() const;
     double compute_air_gage_pressure() const;
     double compute_air_density() const;
     double compute_total_mass() const;
@@ -74,14 +71,11 @@ protected:
     double compute_drag() const;
     double compute_weight() const;
 
-
     // Temporary, environment parameters
     double atmosphereicPressure{84800}; // Pa
     double atmosphereicTemperature{280}; // K
     double gasConstant{287}; // J/kg K
     double compute_atmosphereic_density() const;
-    // double airMass{0}
-
 };
 
 #endif // BOTTLEROCKET_HPP

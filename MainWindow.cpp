@@ -82,9 +82,9 @@ void MainWindow::on_runButton_clicked()
 
     if (BottleRocket* bottleRocket = dynamic_cast<BottleRocket*>(rocket.get()))
     {
-        bottleRocket->setAirPressure(ui->inputAirPressure->text().toDouble());
-        bottleRocket->setWaterVolume(ui->inputWaterVolume->text().toDouble());
-        bottleRocket->setNozzleDiameter(ui->inputNozzleDiameter->text().toDouble());
+        bottleRocket->set_air_pressure(ui->inputAirPressure->text().toDouble());
+        bottleRocket->set_water_volume(ui->inputWaterVolume->text().toDouble());
+        bottleRocket->set_nozzle_diameter(ui->inputNozzleDiameter->text().toDouble());
     }
 
 
@@ -104,16 +104,16 @@ void MainWindow::updateSimulation()
     simulationTime += simulationTimeStep;
 
     // update UI outputs
-    double altitude = rocket->getAltitude();
+    double altitude = rocket->get_altitude();
     ui->outputAltitude->setText(QString::number(altitude, 'f', 1) + " m");
-    ui->outputSpeed->setText(QString::number(rocket->getVelocity(), 'f', 1) + "m/s");
+    ui->outputSpeed->setText(QString::number(rocket->get_velocity(), 'f', 1) + "m/s");
     ui->outputCurrentTime->setText(QString::number(simulationTime, 'f', 1) + " sec");
 
     if (BottleRocket* bottleRocket = dynamic_cast<BottleRocket*>(rocket.get()))
     {
-        ui->outputWaterMass->setText(QString::number(bottleRocket->getWaterMass(), 'f', 1) + " kg");
-        ui->outputWaterPercent->setText(QString::number(bottleRocket->getWaterVolume() / ui->inputWaterVolume->value() * 100, 'f', 1) + " %");
-        ui->outputAirPressure->setText(QString::number(bottleRocket->getAirPressure(), 'f', 1) + " Pa");
+        ui->outputWaterMass->setText(QString::number(bottleRocket->get_water_mass(), 'f', 1) + " kg");
+        ui->outputWaterPercent->setText(QString::number(bottleRocket->compute_water_volume() / ui->inputWaterVolume->value() * 100, 'f', 1) + " %");
+        ui->outputAirPressure->setText(QString::number(bottleRocket->get_gage_air_pressure(), 'f', 1) + " Pa");
     }
 
 

@@ -9,12 +9,11 @@ public:
 
     virtual void initialize() = 0;
     virtual void step(double dt) = 0;
-    virtual void reset() = 0;
 
-    virtual double getMass() const = 0;
-    virtual double getAltitude() const = 0;
-    virtual double getVelocity() const = 0;
-    virtual double getAcceleration() const = 0;
+    virtual double get_mass() const = 0;
+    virtual double get_altitude() const = 0;
+    virtual double get_velocity() const = 0;
+    virtual double get_acceleration() const = 0;
 
 };
 

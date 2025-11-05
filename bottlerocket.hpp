@@ -10,43 +10,72 @@ public:
 
     void initialize() override;
     void step(double dt) override;
-    void reset() override;
 
-    double getMass() const override;
-    double getAltitude() const override;
-    double getVelocity() const override;
-    double getAcceleration() const override;
+    // Get States
+    double get_mass() const override;
+    double get_altitude() const override;
+    double get_velocity() const override;
+    double get_acceleration() const override;
+    double get_water_mass() const;
+    // double getWaterVolume() const;
+    double get_gage_air_pressure() const;
 
-    double getWaterMass() const;
-    double getWaterVolume() const;
-    double getAirPressure() const;
+    // Setters
+    void set_air_pressure(double pressure);
+    void set_water_volume(double volume);
+    void set_nozzle_diameter(double diameter);
 
-    void setAirPressure(double pressure);
-    void setWaterVolume(double volume);
-    void setNozzleDiameter(double diameter);
+    // Physics Functions
+    double compute_water_volume() const;
+
 
 protected:
-    // Inputs
-    double airPressure{0}; // Pa
-    double waterVolume{0}; // m^3
+    // // Inputs
+    double airGagePressure{0}; // Pa
     double nozzleDiameter{0}; // m
 
-    // Parameters
+    // // Parameters
+    const double bottleVolume{0.002}; // m3 (2 Liter Bottle)
     const double bottleMass{0.06}; // kg
-    const double bottleVolume{0.002}; // m^3 (2 L bottle)
-    const double waterDensity{998}; // kg/m^3
+    const double bottleDiameter{0.10668}; // m
+    const double bottleLength{0.254}; // m
+    double dragCoeff{0.9};
 
-    // State Variables
+    // Constants
+    const double waterDensity{998}; // kg/m^3
+    const double airSpecificHeatRatio{1.4};
+    const double gravitationalConstant{9.807};
+
+    // // State Variables
     double altitude{0}; // m
     double velocity{0}; // m/s
     double acceleration{0}; // m/s^2
-    double totalMass{0}; // kg
+    double waterMass{0}; // kg
 
-    // Helper Physics Functions
-    double computeThrust() const;
-    double computeDrag() const;
-    double computeMassFlowRate() const;
-    void updateMass(double dt);
+    // Physics Functions
+    double compute_air_volume() const;
+    double compute_abs_air_pressure() const;
+    double compute_air_mass() const;
+    double compute_air_density() const;
+    double compute_total_mass() const;
+    double compute_water_velocity() const;
+    double compute_water_mass_flow_rate() const;
+    bool is_air_choked() const;
+    double compute_choked_air_velocity() const;
+    double compute_nozzle_area() const;
+    double compute_choked_air_mass_flow_rate() const;
+    double compute_thrust() const;
+    double compute_bottle_crossSectional_area() const;
+    double compute_drag() const;
+    double compute_weight() const;
+
+
+    // Temporary, environment parameters
+    double atmosphereicPressure{84800}; // Pa
+    double atmosphereicTemperature{280}; // K
+    double gasConstant{287}; // J/kg K
+    double compute_atmosphereic_density() const;
+    // double airMass{0}
 
 };
 

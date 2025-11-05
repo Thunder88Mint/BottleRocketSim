@@ -6,7 +6,14 @@
 
 
 BottleRocket::BottleRocket()
-{}
+{
+    airMass = atmosphereicPressure * bottleVolume / (gasConstant * atmosphereicTemperature);
+}
+
+double compute_absolute_pressure(double gagePressure, double atmosphereicPressure)
+{
+    return atmosphereicPressure + gagePressure;
+}
 
 void BottleRocket::set_air_pressure(double pressure)
 {
@@ -14,7 +21,8 @@ void BottleRocket::set_air_pressure(double pressure)
     {
         throw std::invalid_argument("Air pressure must be positive.");
     }
-    airGagePressure = pressure;
+    double absolutePressure{compute_absolute_pressure(pressure, atmosphereicPressure)};
+    airMass = absolutePressure * compute_air_volume() / (gasConstant * atmosphereicTemperature);
 }
 
 void BottleRocket::set_water_volume(double waterVolume)
@@ -24,6 +32,12 @@ void BottleRocket::set_water_volume(double waterVolume)
         throw std::invalid_argument("Water volume must be greater than 0 and less then the max volume of bottle");
     }
     waterMass = waterDensity * waterVolume;
+}
+
+void BottleRocket::set_pressurized_water(double waterVolume, double airGagePressure)
+{
+    set_water_volume(waterVolume);
+    set_air_pressure(airGagePressure);
 }
 
 void BottleRocket::set_nozzle_diameter(double diameter)
@@ -45,14 +59,14 @@ double BottleRocket::compute_air_volume() const
     return bottleVolume - compute_water_volume();
 }
 
-double BottleRocket::compute_abs_air_pressure() const
+double BottleRocket::compute_air_gage_pressure() const
 {
-    return airGagePressure + atmosphereicPressure;
+    return airMass * gasConstant * atmosphereicTemperature / compute_air_volume() - atmosphereicPressure;
 }
 
-double BottleRocket::compute_air_mass() const
+double BottleRocket::compute_abs_air_pressure() const
 {
-    return compute_abs_air_pressure() * compute_air_volume() / (gasConstant * atmosphereicTemperature); // Uses atm temp
+    return compute_absolute_pressure(compute_air_gage_pressure(), atmosphereicPressure);
 }
 
 double BottleRocket::compute_air_density() const
@@ -62,14 +76,14 @@ double BottleRocket::compute_air_density() const
 
 double BottleRocket::compute_total_mass() const
 {
-    return bottleMass + waterMass + compute_air_mass();
+    return bottleMass + waterMass + airMass;
 }
 
 double BottleRocket::compute_water_velocity() const
 {
     if (waterMass > 0)
     {
-        return std::sqrt(2*airGagePressure / waterDensity);
+        return std::sqrt(2*compute_air_gage_pressure() / waterDensity);
     }
     else
     {
@@ -239,7 +253,7 @@ double BottleRocket::get_water_mass() const
 
 double BottleRocket::get_gage_air_pressure() const
 {
-    return airGagePressure;
+    return compute_air_gage_pressure();
 }
 
 double BottleRocket::get_mass() const

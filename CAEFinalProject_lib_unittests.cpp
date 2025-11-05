@@ -10,7 +10,7 @@ public:
     double get_nozzle_diameter() const { return nozzleDiameter; }
     double get_water_volume() const { return compute_water_volume(); }
     double get_air_volume() const { return compute_air_volume(); }
-    double get_air_mass() const { return compute_air_mass(); }
+    double get_air_mass() const { return airMass; }
     double get_air_density() const { return compute_air_density(); }
     double get_total_mass() const { return compute_total_mass(); }
     double get_water_velocity() const { return compute_water_velocity(); }
@@ -64,8 +64,8 @@ TEST(bottleRocket, GivenBottleRocket_WhenGivenInputs_ExpectThrust)
     double setPressure{300000};
     double setWaterVolume{0.001};
     double setNozzleDiameter{0.01};
-    bottleRocket.set_air_pressure(setPressure);
     bottleRocket.set_water_volume(setWaterVolume);
+    bottleRocket.set_air_pressure(setPressure);
     bottleRocket.set_nozzle_diameter(setNozzleDiameter);
 
     // Expect
@@ -134,8 +134,7 @@ TEST(bottleRocket, GivenBottleRocketWithPressurizedWater_WhenSteppingOnce_Expect
     double setPressure{300000};
     double setWaterVolume{0.001};
     double setNozzleDiameter{0.01};
-    bottleRocket.set_air_pressure(setPressure);
-    bottleRocket.set_water_volume(setWaterVolume);
+    bottleRocket.set_pressurized_water(setWaterVolume, setPressure);
     bottleRocket.set_nozzle_diameter(setNozzleDiameter);
 
     // When
@@ -148,18 +147,18 @@ TEST(bottleRocket, GivenBottleRocketWithPressurizedWater_WhenSteppingOnce_Expect
     EXPECT_NEAR(bottleRocket.get_water_mass(), 0.978781, 1e-5);
     EXPECT_NEAR(bottleRocket.compute_water_volume(), 0.000980742, 1e-5);
     EXPECT_NEAR(bottleRocket.get_air_volume(), 0.001019258, 1e-5);
-    // EXPECT_NEAR(bottleRocket.get_air_mass(), 0.0047885, 1e-5);
-    // EXPECT_EQ(bottleRocket.get_gage_air_pressure(),  294331.90);
-    // EXPECT_NEAR(bottleRocket.get_air_density(), 4.78845197, 1e-5);
-    // EXPECT_NEAR(bottleRocket.get_total_mass(), 1.0627885, 1e-5);
-    // EXPECT_NEAR(bottleRocket.get_water_velocity(), 24.51942913, 1e-5);
-    // EXPECT_NEAR(bottleRocket.get_water_mass_flow_rate(), 1.921899958, 1e-5);
-    // EXPECT_FALSE(bottleRocket.determine_chocked_air());
-    // EXPECT_EQ(bottleRocket.get_chocked_air_velocity(), 0);
-    // EXPECT_EQ(bottleRocket.get_chocked_air_mass_flow_rate(), 0);
-    // EXPECT_NEAR(bottleRocket.get_thrust(), 47.1238898, 1e-5);
-    // EXPECT_EQ(bottleRocket.get_drag_force(), 0);
-    // EXPECT_NEAR(bottleRocket.get_weight(), -10.42276635, 1e-5);
+    EXPECT_NEAR(bottleRocket.get_air_mass(), 0.0047885, 1e-5);
+    EXPECT_NEAR(bottleRocket.get_gage_air_pressure(), 292729.72, 1);
+    EXPECT_NEAR(bottleRocket.get_air_density(), 4.697980537, 1e-5);
+    EXPECT_NEAR(bottleRocket.get_total_mass(), 1.043569452, 1e-5);
+    EXPECT_NEAR(bottleRocket.get_water_velocity(), 24.22050159, 1e-5);
+    EXPECT_NEAR(bottleRocket.get_water_mass_flow_rate(), 1.898469199, 1e-5);
+    EXPECT_FALSE(bottleRocket.determine_chocked_air());
+    EXPECT_EQ(bottleRocket.get_chocked_air_velocity(), 0);
+    EXPECT_EQ(bottleRocket.get_chocked_air_mass_flow_rate(), 0);
+    EXPECT_NEAR(bottleRocket.get_thrust(), 45.98187626, 1e-5);
+    // EXPECT_NEAR(bottleRocket.get_drag_force(), -0.000506162, 1e-5);
+    EXPECT_NEAR(bottleRocket.get_weight(), -10.23428562, 1e-5);
 }
 
 

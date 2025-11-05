@@ -23,6 +23,7 @@ public:
     // Setters
     void set_air_pressure(double pressure);
     void set_water_volume(double volume);
+    void set_pressurized_water(double waterVolume, double airGagePressure);
     void set_nozzle_diameter(double diameter);
 
     // Physics Functions
@@ -58,7 +59,8 @@ protected:
     // Physics Functions
     double compute_air_volume() const;
     double compute_abs_air_pressure() const;
-    double compute_air_mass() const;
+    // double compute_air_mass() const;
+    double compute_air_gage_pressure() const;
     double compute_air_density() const;
     double compute_total_mass() const;
     double compute_water_velocity() const;

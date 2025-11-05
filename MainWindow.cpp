@@ -6,6 +6,8 @@
 
 #include "bottlerocket.hpp"
 
+#include <iostream>
+
 
 MainWindow::~MainWindow()
 {
@@ -19,6 +21,7 @@ MainWindow::MainWindow(QWidget *parent)
 {
     ui->setupUi(this);
 
+
     timer = new QTimer(this);
     connect(timer, &QTimer::timeout, this, &MainWindow::updateSimulation);
 
@@ -26,8 +29,8 @@ MainWindow::MainWindow(QWidget *parent)
             this, &MainWindow::on_simulationSpeedSlider_valueChanged);
 
 
-
-
+    // Setup default rocket
+    on_rocketTypeSelector_currentIndexChanged(ui->rocketTypeSelector->currentIndex());
 
 
 
@@ -50,8 +53,9 @@ MainWindow::MainWindow(QWidget *parent)
 }
 
 
-void MainWindow::on_rocketTypeSelector_currentIndexChange(int index)
+void MainWindow::on_rocketTypeSelector_currentIndexChanged(int index)
 {
+    std::cout << "Checkpoint Made";
     switch(index)
     {
     case 0: // Bottle Rocket
@@ -72,7 +76,7 @@ void MainWindow::setupInputsForBottleRocket()
 
 void MainWindow::on_runButton_clicked()
 {
-    // disable inputs
+    // disable inputs on GUI
     ui->rocketTypeSelector->setEnabled(false);
     ui->inputAirPressure->setEnabled(false);
     ui->inputWaterVolume->setEnabled(false);
@@ -82,13 +86,12 @@ void MainWindow::on_runButton_clicked()
 
     if (BottleRocket* bottleRocket = dynamic_cast<BottleRocket*>(rocket.get()))
     {
-        bottleRocket->set_air_pressure(ui->inputAirPressure->text().toDouble());
-        bottleRocket->set_water_volume(ui->inputWaterVolume->text().toDouble());
+        double bottleWaterVolume{ui->inputWaterVolume->text().toDouble()};
+        double bottleAirGagePressure{ui->inputAirPressure->text().toDouble()};
+        bottleRocket->set_pressurized_water(bottleWaterVolume, bottleAirGagePressure);
         bottleRocket->set_nozzle_diameter(ui->inputNozzleDiameter->text().toDouble());
     }
 
-
-    rocket->initialize();
     simulation = std::make_unique<Simulation>(*rocket);
     timer->start(50);
 

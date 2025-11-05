@@ -11,11 +11,10 @@ public:
 
     void step(double dt);
 
-    void reset();
-
 private:
 
     IRocket& rocket;
+    // Add runTime
 
 };
 

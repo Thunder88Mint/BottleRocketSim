@@ -2,6 +2,7 @@
 // Given - When - Expect
 
 #include "bottlerocket.hpp"
+#include "simulation.hpp"
 
 
 class MockBottleRocket : public BottleRocket
@@ -236,6 +237,48 @@ TEST(bottleRocket, GivenBottleRocketWithPressureAndNoWater_WhenStepping_ExpectNo
     EXPECT_EQ(bottleRocket.get_drag_force(), 0);
     EXPECT_NEAR(bottleRocket.get_weight(), 0.062110503 * -9.807, 1e-5);
 }
+
+TEST(simulation, GivenSimulation_WhenStepping_ExpectSetUpSimulation)
+{
+    // Given
+    MockBottleRocket bottleRocket{};
+    double setPressure{300000};
+    double setWaterVolume{0.001};
+    double setNozzleDiameter{0.01};
+    bottleRocket.set_pressurized_water(setWaterVolume, setPressure);
+    bottleRocket.set_nozzle_diameter(setNozzleDiameter);
+
+    // When
+    double dt{0.01};
+    Simulation sim(bottleRocket);
+    sim.step(dt);
+
+    //Expect
+    EXPECT_NEAR(bottleRocket.get_acceleration(), 34.53285871, 1e-5);
+    EXPECT_NEAR(bottleRocket.get_velocity(), 0.345328587, 1e-5);
+    EXPECT_NEAR(bottleRocket.get_altitude(), 0.003453286, 1e-5);
+    EXPECT_NEAR(bottleRocket.get_water_mass(), 0.978781, 1e-5);
+    EXPECT_NEAR(bottleRocket.compute_water_volume(), 0.000980742, 1e-5);
+    EXPECT_NEAR(bottleRocket.get_air_volume(), 0.001019258, 1e-5);
+    EXPECT_NEAR(bottleRocket.get_air_mass(), 0.0047885, 1e-5);
+    EXPECT_NEAR(bottleRocket.get_gage_air_pressure(), 292729.72, 1);
+    EXPECT_NEAR(bottleRocket.get_air_density(), 4.697980537, 1e-5);
+    EXPECT_NEAR(bottleRocket.get_total_mass(), 1.043569452, 1e-5);
+    EXPECT_NEAR(bottleRocket.get_water_velocity(), 24.22050159, 1e-5);
+    EXPECT_NEAR(bottleRocket.get_water_mass_flow_rate(), 1.898469199, 1e-5);
+    EXPECT_FALSE(bottleRocket.determine_chocked_air());
+    EXPECT_EQ(bottleRocket.get_chocked_air_velocity(), 0);
+    EXPECT_EQ(bottleRocket.get_chocked_air_mass_flow_rate(), 0);
+    EXPECT_NEAR(bottleRocket.get_thrust(), 45.98187626, 1e-5);
+    EXPECT_NEAR(bottleRocket.get_drag_force(), -0.000506162, 1e-5);
+    EXPECT_NEAR(bottleRocket.get_weight(), -10.23428562, 1e-5);
+}
+
+
+
+
+
+
 
 
 

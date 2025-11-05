@@ -636,7 +636,7 @@
   </widget>
   <widget class="QDockWidget" name="dockWidget_4">
    <property name="windowTitle">
-    <string>Advanced Settings</string>
+    <string>Solver Settings</string>
    </property>
    <attribute name="dockWidgetArea">
     <number>2</number>

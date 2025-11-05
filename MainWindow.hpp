@@ -29,7 +29,7 @@ private slots:
     void on_resetButton_clicked();
     void updateSimulation();
     void on_simulationSpeedSlider_valueChanged(int value);
-    void on_rocketTypeSelector_currentIndexChange(int index);
+    void on_rocketTypeSelector_currentIndexChanged(int index);
 
 
 private:

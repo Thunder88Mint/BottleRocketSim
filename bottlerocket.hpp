@@ -8,7 +8,6 @@ class BottleRocket : public IRocket
 public:
     BottleRocket();
 
-    void initialize() override;
     void step(double dt) override;
 
     // Get States

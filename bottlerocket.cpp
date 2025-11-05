@@ -215,21 +215,6 @@ void BottleRocket::step(double dt)
 
 
 
-
-
-
-
-
-void BottleRocket::initialize()
-{
-    altitude = 0;
-    velocity = 0;
-    acceleration = 0;
-}
-
-
-
-
 double BottleRocket::get_water_mass() const
 {
     return waterMass; // kg

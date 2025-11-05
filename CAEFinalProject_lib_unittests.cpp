@@ -211,7 +211,31 @@ TEST(bottleRocket, GivenBottleRocketWithPressurizedWater_WhenSteppingTwice_Expec
     EXPECT_NEAR(bottleRocket.get_weight(), -10.04810275, 1e-5);
 }
 
+TEST(bottleRocket, GivenBottleRocketWithPressureAndNoWater_WhenStepping_ExpectNothingHappens)
+{
+    // Given
+    MockBottleRocket bottleRocket{};
 
+    // Expect
+    EXPECT_EQ(bottleRocket.get_acceleration(), 0);
+    EXPECT_EQ(bottleRocket.get_velocity(), 0);
+    EXPECT_EQ(bottleRocket.get_altitude(), 0);
+    EXPECT_EQ(bottleRocket.get_water_mass(), 0);
+    EXPECT_EQ(bottleRocket.compute_water_volume(), 0);
+    EXPECT_EQ(bottleRocket.get_air_volume(), 0.002);
+    EXPECT_NEAR(bottleRocket.get_air_mass(), 0.0021105, 1e-5);
+    EXPECT_EQ(bottleRocket.get_gage_air_pressure(), 0);
+    EXPECT_NEAR(bottleRocket.get_air_density(), 1.055251369, 1e-5);
+    EXPECT_NEAR(bottleRocket.get_total_mass(), 0.062110503, 1e-5);
+    EXPECT_EQ(bottleRocket.get_water_velocity(), 0);
+    EXPECT_EQ(bottleRocket.get_water_mass_flow_rate(), 0);
+    EXPECT_FALSE(bottleRocket.determine_chocked_air());
+    EXPECT_EQ(bottleRocket.get_chocked_air_velocity(), 0);
+    EXPECT_EQ(bottleRocket.get_chocked_air_mass_flow_rate(), 0);
+    EXPECT_EQ(bottleRocket.get_thrust(), 0);
+    EXPECT_EQ(bottleRocket.get_drag_force(), 0);
+    EXPECT_NEAR(bottleRocket.get_weight(), 0.062110503 * -9.807, 1e-5);
+}
 
 
 
@@ -219,7 +243,6 @@ TEST(bottleRocket, GivenBottleRocketWithPressurizedWater_WhenSteppingTwice_Expec
 // Tests
 // test with only pressurized air, no water
 
-// test empty bottle with step
 
 
 

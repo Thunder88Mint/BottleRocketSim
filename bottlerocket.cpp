@@ -196,18 +196,11 @@ void BottleRocket::step(double dt)
     double dragForce = compute_drag();
     double weight = compute_weight();
 
-    // Previous Step Data
-    // double previousAirMass{compute_air_mass()};
-    // double previousAirMassFlowRate{compute_choked_air_mass_flow_rate()};
-
     // Step States
     acceleration = (thrust + dragForce + weight) / compute_total_mass();
     velocity += acceleration * dt;
     altitude += velocity * dt;
     waterMass -= compute_water_mass_flow_rate() * dt;
-    // double airMass{previousAirMass - previousAirMassFlowRate * dt};
-
-    // update_air_gage_pressure(airMass);
 }
 
 
@@ -241,11 +234,6 @@ double BottleRocket::get_water_mass() const
 {
     return waterMass; // kg
 }
-
-// double BottleRocket::getWaterVolume() const
-// {
-//     return waterVolume;
-// }
 
 double BottleRocket::get_gage_air_pressure() const
 {

@@ -171,6 +171,43 @@ double BottleRocket::compute_weight() const
     return - gravitationalConstant * compute_total_mass();
 }
 
+void BottleRocket::step(double dt)
+{
+    double thrust = compute_thrust();
+    double dragForce = compute_drag();
+    double weight = compute_weight();
+
+    // Previous Step Data
+    // double previousAirMass{compute_air_mass()};
+    // double previousAirMassFlowRate{compute_choked_air_mass_flow_rate()};
+
+    // Step States
+    acceleration = (thrust + dragForce + weight) / compute_total_mass();
+    velocity += acceleration * dt;
+    altitude += velocity * dt;
+    waterMass -= compute_water_mass_flow_rate() * dt;
+    // double airMass{previousAirMass - previousAirMassFlowRate * dt};
+
+    // update_air_gage_pressure(airMass);
+}
+
+// void BottleRocket::update_air_gage_pressure(double newAirMass)
+// {
+//     if (waterMass > 0)
+//     {
+//         double pressure1 = compute_abs_air_pressure();
+//         double volume1 = compute_water_volume();
+//         double volume2 =
+//         airGagePressure = pressure1 * volume1 / compute_water_volume();
+//     }
+// }
+
+
+
+
+
+
+
 
 
 
@@ -188,14 +225,7 @@ void BottleRocket::initialize()
 }
 
 
-void BottleRocket::step(double dt)
-{
-    double thrust = compute_thrust();
-    const double gravityConst = 9.81;
-    acceleration = (thrust - compute_total_mass() * gravityConst) / compute_total_mass();
-    velocity += acceleration * dt;
-    altitude += velocity * dt;
-}
+
 
 double BottleRocket::get_water_mass() const
 {

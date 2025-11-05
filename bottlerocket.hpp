@@ -31,7 +31,7 @@ public:
 
 protected:
     // // Inputs
-    double airGagePressure{0}; // Pa
+    // double airGagePressure{0}; // Pa
     double nozzleDiameter{0}; // m
 
     // // Parameters
@@ -51,6 +51,9 @@ protected:
     double velocity{0}; // m/s
     double acceleration{0}; // m/s^2
     double waterMass{0}; // kg
+    double airMass{0}; // kg
+
+    // void update_air_gage_pressure(double newAirMass);
 
     // Physics Functions
     double compute_air_volume() const;

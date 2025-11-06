@@ -27,11 +27,14 @@ public:
 
     // Physics Functions
     double compute_water_volume() const;
-
+    double compute_water_velocity() const;
+    double compute_water_mass_flow_rate() const;
+    double compute_air_gage_pressure() const;
+    double compute_choked_air_velocity() const;
+    double compute_choked_air_mass_flow_rate() const;
 
 protected:
     // // Inputs
-    // double airGagePressure{0}; // Pa
     double nozzleDiameter{0}; // m
 
     // // Parameters
@@ -56,15 +59,10 @@ protected:
     // Physics Functions
     double compute_air_volume() const;
     double compute_abs_air_pressure() const;
-    double compute_air_gage_pressure() const;
     double compute_air_density() const;
     double compute_total_mass() const;
-    double compute_water_velocity() const;
-    double compute_water_mass_flow_rate() const;
     bool is_air_choked() const;
-    double compute_choked_air_velocity() const;
     double compute_nozzle_area() const;
-    double compute_choked_air_mass_flow_rate() const;
     double compute_thrust() const;
     double compute_bottle_crossSectional_area() const;
     double compute_drag() const;

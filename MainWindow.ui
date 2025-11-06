@@ -314,15 +314,15 @@
      <item>
       <widget class="QToolBox" name="toolBox">
        <property name="currentIndex">
-        <number>0</number>
+        <number>1</number>
        </property>
        <widget class="QWidget" name="page_3">
         <property name="geometry">
          <rect>
           <x>0</x>
           <y>0</y>
-          <width>222</width>
-          <height>228</height>
+          <width>208</width>
+          <height>216</height>
          </rect>
         </property>
         <attribute name="label">
@@ -330,16 +330,19 @@
         </attribute>
         <layout class="QGridLayout" name="gridLayout">
          <item row="5" column="1">
-          <widget class="QLabel" name="outputWaterMass_6">
+          <widget class="QLabel" name="outputVelocityY">
            <property name="text">
             <string>0</string>
+           </property>
+           <property name="alignment">
+            <set>Qt::AlignmentFlag::AlignRight|Qt::AlignmentFlag::AlignTrailing|Qt::AlignmentFlag::AlignVCenter</set>
            </property>
           </widget>
          </item>
          <item row="5" column="2">
           <widget class="QLabel" name="label_31">
            <property name="text">
-            <string>m</string>
+            <string>m/s</string>
            </property>
           </widget>
          </item>
@@ -351,72 +354,93 @@
           </widget>
          </item>
          <item row="1" column="1">
-          <widget class="QLabel" name="outputWaterMass_2">
+          <widget class="QLabel" name="outputPositionX">
            <property name="text">
             <string>0</string>
+           </property>
+           <property name="alignment">
+            <set>Qt::AlignmentFlag::AlignRight|Qt::AlignmentFlag::AlignTrailing|Qt::AlignmentFlag::AlignVCenter</set>
            </property>
           </widget>
          </item>
          <item row="9" column="2">
           <widget class="QLabel" name="label_38">
            <property name="text">
-            <string>m</string>
+            <string>m/s^2</string>
            </property>
           </widget>
          </item>
          <item row="2" column="1">
-          <widget class="QLabel" name="outputWaterMass_3">
+          <widget class="QLabel" name="outputPositionY">
            <property name="text">
             <string>0</string>
+           </property>
+           <property name="alignment">
+            <set>Qt::AlignmentFlag::AlignRight|Qt::AlignmentFlag::AlignTrailing|Qt::AlignmentFlag::AlignVCenter</set>
            </property>
           </widget>
          </item>
          <item row="6" column="1">
-          <widget class="QLabel" name="outputWaterMass_8">
+          <widget class="QLabel" name="outputVelocityZ">
            <property name="text">
             <string>0</string>
+           </property>
+           <property name="alignment">
+            <set>Qt::AlignmentFlag::AlignRight|Qt::AlignmentFlag::AlignTrailing|Qt::AlignmentFlag::AlignVCenter</set>
            </property>
           </widget>
          </item>
          <item row="4" column="1">
-          <widget class="QLabel" name="outputWaterMass_5">
+          <widget class="QLabel" name="outputVelocityX">
            <property name="text">
             <string>0</string>
+           </property>
+           <property name="alignment">
+            <set>Qt::AlignmentFlag::AlignRight|Qt::AlignmentFlag::AlignTrailing|Qt::AlignmentFlag::AlignVCenter</set>
            </property>
           </widget>
          </item>
          <item row="7" column="2">
           <widget class="QLabel" name="label_36">
            <property name="text">
-            <string>m</string>
+            <string>m/s^2</string>
            </property>
           </widget>
          </item>
          <item row="7" column="1">
-          <widget class="QLabel" name="outputWaterMass_7">
+          <widget class="QLabel" name="outputAccelerationX">
            <property name="text">
             <string>0</string>
+           </property>
+           <property name="alignment">
+            <set>Qt::AlignmentFlag::AlignRight|Qt::AlignmentFlag::AlignTrailing|Qt::AlignmentFlag::AlignVCenter</set>
            </property>
           </widget>
          </item>
          <item row="3" column="1">
-          <widget class="QLabel" name="outputWaterMass_4">
+          <widget class="QLabel" name="outputPositionZ">
            <property name="text">
             <string>0</string>
+           </property>
+           <property name="alignment">
+            <set>Qt::AlignmentFlag::AlignRight|Qt::AlignmentFlag::AlignTrailing|Qt::AlignmentFlag::AlignVCenter</set>
            </property>
           </widget>
          </item>
          <item row="8" column="1">
-          <widget class="QLabel" name="outputWaterMass_9">
+          <widget class="QLabel" name="outputAccelerationY">
            <property name="text">
             <string>0</string>
+           </property>
+           <property name="alignment">
+            <set>Qt::AlignmentFlag::AlignRight|Qt::AlignmentFlag::AlignTrailing|Qt::AlignmentFlag::AlignVCenter</set>
            </property>
           </widget>
          </item>
          <item row="4" column="2">
           <widget class="QLabel" name="label_29">
            <property name="text">
-            <string>m</string>
+            <string>m/s</string>
            </property>
           </widget>
          </item>
@@ -428,16 +452,19 @@
           </widget>
          </item>
          <item row="9" column="1">
-          <widget class="QLabel" name="outputWaterMass_10">
+          <widget class="QLabel" name="outputAccelerationZ">
            <property name="text">
             <string>0</string>
+           </property>
+           <property name="alignment">
+            <set>Qt::AlignmentFlag::AlignRight|Qt::AlignmentFlag::AlignTrailing|Qt::AlignmentFlag::AlignVCenter</set>
            </property>
           </widget>
          </item>
          <item row="8" column="2">
           <widget class="QLabel" name="label_37">
            <property name="text">
-            <string>m</string>
+            <string>m/s^2</string>
            </property>
           </widget>
          </item>
@@ -472,7 +499,7 @@
          <item row="6" column="2">
           <widget class="QLabel" name="label_35">
            <property name="text">
-            <string>m</string>
+            <string>m/s</string>
            </property>
           </widget>
          </item>
@@ -497,56 +524,14 @@
           <x>0</x>
           <y>0</y>
           <width>222</width>
-          <height>228</height>
+          <height>185</height>
          </rect>
         </property>
         <attribute name="label">
          <string>Water</string>
         </attribute>
         <layout class="QGridLayout" name="gridLayout_8">
-         <item row="2" column="3">
-          <widget class="QLabel" name="label_13">
-           <property name="text">
-            <string>Fuel Water</string>
-           </property>
-          </widget>
-         </item>
-         <item row="2" column="5">
-          <widget class="QLabel" name="label_25">
-           <property name="text">
-            <string>%</string>
-           </property>
-          </widget>
-         </item>
-         <item row="0" column="5">
-          <widget class="QLabel" name="label_23">
-           <property name="text">
-            <string>liters</string>
-           </property>
-          </widget>
-         </item>
-         <item row="2" column="4">
-          <widget class="QLabel" name="outputWaterPercent">
-           <property name="text">
-            <string>0</string>
-           </property>
-          </widget>
-         </item>
-         <item row="0" column="4">
-          <widget class="QLabel" name="outputWaterMass">
-           <property name="text">
-            <string>0</string>
-           </property>
-          </widget>
-         </item>
-         <item row="0" column="3">
-          <widget class="QLabel" name="label_9">
-           <property name="text">
-            <string>Water Mass</string>
-           </property>
-          </widget>
-         </item>
-         <item row="3" column="3">
+         <item row="5" column="3">
           <spacer name="verticalSpacer_5">
            <property name="orientation">
             <enum>Qt::Orientation::Vertical</enum>
@@ -559,6 +544,102 @@
            </property>
           </spacer>
          </item>
+         <item row="3" column="5">
+          <widget class="QLabel" name="label_8">
+           <property name="text">
+            <string>m/s</string>
+           </property>
+          </widget>
+         </item>
+         <item row="3" column="4">
+          <widget class="QLabel" name="outputWaterVelocity">
+           <property name="text">
+            <string>0</string>
+           </property>
+           <property name="alignment">
+            <set>Qt::AlignmentFlag::AlignRight|Qt::AlignmentFlag::AlignTrailing|Qt::AlignmentFlag::AlignVCenter</set>
+           </property>
+          </widget>
+         </item>
+         <item row="2" column="5">
+          <widget class="QLabel" name="label_25">
+           <property name="text">
+            <string>%</string>
+           </property>
+          </widget>
+         </item>
+         <item row="0" column="3">
+          <widget class="QLabel" name="label_9">
+           <property name="text">
+            <string>Water Mass</string>
+           </property>
+          </widget>
+         </item>
+         <item row="0" column="4">
+          <widget class="QLabel" name="outputWaterMass">
+           <property name="text">
+            <string>0</string>
+           </property>
+           <property name="alignment">
+            <set>Qt::AlignmentFlag::AlignRight|Qt::AlignmentFlag::AlignTrailing|Qt::AlignmentFlag::AlignVCenter</set>
+           </property>
+          </widget>
+         </item>
+         <item row="0" column="5">
+          <widget class="QLabel" name="label_23">
+           <property name="text">
+            <string>kg</string>
+           </property>
+          </widget>
+         </item>
+         <item row="3" column="3">
+          <widget class="QLabel" name="label_5">
+           <property name="text">
+            <string>Water Velocity</string>
+           </property>
+          </widget>
+         </item>
+         <item row="2" column="3">
+          <widget class="QLabel" name="label_13">
+           <property name="text">
+            <string>Fuel Water</string>
+           </property>
+          </widget>
+         </item>
+         <item row="2" column="4">
+          <widget class="QLabel" name="outputWaterPercent">
+           <property name="text">
+            <string>0</string>
+           </property>
+           <property name="alignment">
+            <set>Qt::AlignmentFlag::AlignRight|Qt::AlignmentFlag::AlignTrailing|Qt::AlignmentFlag::AlignVCenter</set>
+           </property>
+          </widget>
+         </item>
+         <item row="4" column="3">
+          <widget class="QLabel" name="label_16">
+           <property name="text">
+            <string>Mass Flow</string>
+           </property>
+          </widget>
+         </item>
+         <item row="4" column="4">
+          <widget class="QLabel" name="outputWaterMassFlowRate">
+           <property name="text">
+            <string>0</string>
+           </property>
+           <property name="alignment">
+            <set>Qt::AlignmentFlag::AlignRight|Qt::AlignmentFlag::AlignTrailing|Qt::AlignmentFlag::AlignVCenter</set>
+           </property>
+          </widget>
+         </item>
+         <item row="4" column="5">
+          <widget class="QLabel" name="label_20">
+           <property name="text">
+            <string>kg/s</string>
+           </property>
+          </widget>
+         </item>
         </layout>
        </widget>
        <widget class="QWidget" name="page_2">
@@ -567,27 +648,13 @@
           <x>0</x>
           <y>0</y>
           <width>222</width>
-          <height>228</height>
+          <height>185</height>
          </rect>
         </property>
         <attribute name="label">
          <string>Air</string>
         </attribute>
         <layout class="QGridLayout" name="gridLayout_5">
-         <item row="0" column="2">
-          <widget class="QLabel" name="outputAirPressure">
-           <property name="text">
-            <string>0</string>
-           </property>
-          </widget>
-         </item>
-         <item row="0" column="1">
-          <widget class="QLabel" name="label_3">
-           <property name="text">
-            <string>Pressure</string>
-           </property>
-          </widget>
-         </item>
          <item row="0" column="3">
           <widget class="QLabel" name="label_24">
            <property name="text">
@@ -595,7 +662,41 @@
            </property>
           </widget>
          </item>
+         <item row="0" column="1">
+          <widget class="QLabel" name="label_3">
+           <property name="text">
+            <string>Gage Pressure</string>
+           </property>
+          </widget>
+         </item>
          <item row="1" column="2">
+          <widget class="QLabel" name="outputAirVelocity">
+           <property name="text">
+            <string>0</string>
+           </property>
+           <property name="alignment">
+            <set>Qt::AlignmentFlag::AlignRight|Qt::AlignmentFlag::AlignTrailing|Qt::AlignmentFlag::AlignVCenter</set>
+           </property>
+          </widget>
+         </item>
+         <item row="1" column="1">
+          <widget class="QLabel" name="label_40">
+           <property name="text">
+            <string>Air Velocity</string>
+           </property>
+          </widget>
+         </item>
+         <item row="0" column="2">
+          <widget class="QLabel" name="outputAirGagePressure">
+           <property name="text">
+            <string>0</string>
+           </property>
+           <property name="alignment">
+            <set>Qt::AlignmentFlag::AlignRight|Qt::AlignmentFlag::AlignTrailing|Qt::AlignmentFlag::AlignVCenter</set>
+           </property>
+          </widget>
+         </item>
+         <item row="3" column="2">
           <spacer name="verticalSpacer_4">
            <property name="orientation">
             <enum>Qt::Orientation::Vertical</enum>
@@ -607,6 +708,37 @@
             </size>
            </property>
           </spacer>
+         </item>
+         <item row="2" column="1">
+          <widget class="QLabel" name="label_41">
+           <property name="text">
+            <string>Mass Flow</string>
+           </property>
+          </widget>
+         </item>
+         <item row="2" column="2">
+          <widget class="QLabel" name="outputAirMassFlowRate">
+           <property name="text">
+            <string>0</string>
+           </property>
+           <property name="alignment">
+            <set>Qt::AlignmentFlag::AlignRight|Qt::AlignmentFlag::AlignTrailing|Qt::AlignmentFlag::AlignVCenter</set>
+           </property>
+          </widget>
+         </item>
+         <item row="1" column="3">
+          <widget class="QLabel" name="label_43">
+           <property name="text">
+            <string>m/s</string>
+           </property>
+          </widget>
+         </item>
+         <item row="2" column="3">
+          <widget class="QLabel" name="label_44">
+           <property name="text">
+            <string>kg/s</string>
+           </property>
+          </widget>
          </item>
         </layout>
        </widget>
@@ -628,6 +760,9 @@
       <widget class="QLabel" name="outputLabel">
        <property name="text">
         <string>Status Display</string>
+       </property>
+       <property name="alignment">
+        <set>Qt::AlignmentFlag::AlignLeading|Qt::AlignmentFlag::AlignLeft|Qt::AlignmentFlag::AlignTop</set>
        </property>
       </widget>
      </item>

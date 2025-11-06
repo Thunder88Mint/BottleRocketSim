@@ -45,6 +45,14 @@ private:
 
     void setupInputsForBottleRocket();
 
+
+    void disableInputFields();
+    void enableInputFields();
+    void startSimulation();
+    void pauseSimulation();
+    void resumeSimulation();
+    void updateStates();
+
 };
 
 #endif // MAINWINDOW_H

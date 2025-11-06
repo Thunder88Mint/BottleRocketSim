@@ -73,16 +73,44 @@ void MainWindow::setupInputsForBottleRocket()
     ui->inputNozzleDiameter->setVisible(true);
 }
 
-
-void MainWindow::on_runButton_clicked()
+void MainWindow::disableInputFields()
 {
-    // disable inputs on GUI
     ui->rocketTypeSelector->setEnabled(false);
     ui->inputAirPressure->setEnabled(false);
     ui->inputWaterVolume->setEnabled(false);
     ui->inputNozzleDiameter->setEnabled(false);
-    // ui->runButton->setText(QString("Pause Mission"));
+}
 
+void MainWindow::enableInputFields()
+{
+    ui->rocketTypeSelector->setEnabled(true);
+    ui->inputAirPressure->setEnabled(true);
+    ui->inputWaterVolume->setEnabled(true);
+    ui->inputNozzleDiameter->setEnabled(true);
+}
+
+void MainWindow::on_runButton_clicked()
+{
+    QString buttonLabel{ui->runButton->text()};
+
+    if (buttonLabel == "LAUNCH")
+    {
+        startSimulation();
+    }
+    else if (buttonLabel == "PAUSE")
+    {
+        pauseSimulation();
+    }
+    else if (buttonLabel == "RESUME")
+    {
+        resumeSimulation();
+    }
+}
+
+void MainWindow::startSimulation()
+{
+    disableInputFields();
+    ui->runButton->setText(QString("PAUSE"));
 
     if (BottleRocket* bottleRocket = dynamic_cast<BottleRocket*>(rocket.get()))
     {
@@ -94,9 +122,35 @@ void MainWindow::on_runButton_clicked()
 
     simulation = std::make_unique<Simulation>(*rocket);
     timer->start(50);
-
 }
 
+void MainWindow::pauseSimulation()
+{
+    ui->runButton->setText(QString("RESUME"));
+
+    timer->stop();
+}
+
+void MainWindow::resumeSimulation()
+{
+    ui->runButton->setText(QString("PAUSE"));
+
+    timer->start(50);
+}
+
+void MainWindow::on_resetButton_clicked()
+{
+    timer->stop();
+
+    enableInputFields();
+
+    ui->outputLabel->setText("Simulation was reset");
+    ui->outputAltitude->setText("0 m");
+    ui->outputSpeed->setText("0 m/s");
+    ui->outputCurrentTime->setText("0 sec");
+
+    ui->runButton->setText(QString("LAUNCH"));
+}
 
 void MainWindow::updateSimulation()
 {
@@ -106,21 +160,11 @@ void MainWindow::updateSimulation()
     simulation->step(simulationTimeStep);
     simulationTime += simulationTimeStep;
 
-    // update UI outputs
-    double altitude = rocket->get_altitude();
-    ui->outputAltitude->setText(QString::number(altitude, 'f', 1) + " m");
-    ui->outputSpeed->setText(QString::number(rocket->get_velocity(), 'f', 1) + "m/s");
+    updateStates();
     ui->outputCurrentTime->setText(QString::number(simulationTime, 'f', 1) + " sec");
 
-    if (BottleRocket* bottleRocket = dynamic_cast<BottleRocket*>(rocket.get()))
-    {
-        ui->outputWaterMass->setText(QString::number(bottleRocket->get_water_mass(), 'f', 1) + " kg");
-        ui->outputWaterPercent->setText(QString::number(bottleRocket->compute_water_volume() / ui->inputWaterVolume->value() * 100, 'f', 1) + " %");
-        ui->outputAirPressure->setText(QString::number(bottleRocket->get_gage_air_pressure(), 'f', 1) + " Pa");
-    }
-
-
     // Update Rocket Graphics position
+    double altitude = rocket->get_altitude();
     double pixelY = 300 - altitude * 10;
     rocketItem->setPos(75, pixelY);
 
@@ -132,24 +176,32 @@ void MainWindow::updateSimulation()
     }
 }
 
-
-void MainWindow::on_resetButton_clicked()
+void MainWindow::updateStates()
 {
-    timer->stop();
+    ui->outputAltitude->setText(QString::number(rocket->get_altitude(), 'f', 1) + " m");
+    ui->outputSpeed->setText(QString::number(rocket->get_velocity(), 'f', 1) + " m/s");
 
-    // Enable inputs
-    ui->inputAirPressure->setEnabled(true);
-    ui->inputWaterVolume->setEnabled(true);
-    ui->inputNozzleDiameter->setEnabled(true);
+    ui->outputPositionZ->setText(QString::number(rocket->get_altitude(), 'f', 2));
+    ui->outputVelocityZ->setText(QString::number(rocket->get_velocity(), 'f', 2));
+    ui->outputAccelerationZ->setText(QString::number(rocket->get_acceleration(), 'f', 2));
 
-    // Reset inputs to 0
-    ui->inputAirPressure->setValue(0);
-    ui->inputWaterVolume->setValue(0);
-    ui->inputNozzleDiameter->setValue(0);
 
-    ui->outputLabel->setText("Waiting for launch...");
-    ui->outputAltitude->setText("0 m");
+
+
+    if (BottleRocket* bottleRocket = dynamic_cast<BottleRocket*>(rocket.get()))
+    {
+        ui->outputWaterMass->setText(QString::number(bottleRocket->get_water_mass(), 'f', 1));
+        double waterFuelLevel{bottleRocket->compute_water_volume() / ui->inputWaterVolume->value() * 100};
+        ui->outputWaterPercent->setText(QString::number(waterFuelLevel, 'f', 1));
+        ui->outputWaterVelocity->setText(QString::number(bottleRocket->compute_water_velocity(), 'f', 1));
+        ui->outputWaterMassFlowRate->setText(QString::number(bottleRocket->compute_water_mass_flow_rate(), 'f', 2));
+
+        ui->outputAirGagePressure->setText(QString::number(bottleRocket->get_gage_air_pressure(), 'f', 0));
+    }
 }
+
+
+
 
 
 void MainWindow::on_simulationSpeedSlider_valueChanged(int value)

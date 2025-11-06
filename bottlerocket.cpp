@@ -200,7 +200,13 @@ void BottleRocket::step(double dt)
     acceleration = (thrust + dragForce + weight) / compute_total_mass();
     velocity += acceleration * dt;
     altitude += velocity * dt;
+    airMass -= compute_choked_air_mass_flow_rate() * dt;
     waterMass -= compute_water_mass_flow_rate() * dt;
+
+    if (waterMass < 0)
+    {
+        waterMass = 0;
+    }
 }
 
 

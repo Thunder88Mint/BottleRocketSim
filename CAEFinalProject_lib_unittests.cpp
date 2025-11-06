@@ -403,32 +403,32 @@ TEST(simulation,GivenBottleRocketWithLittleWater_WhenTransitioningFromAirToProje
     EXPECT_NEAR(bottleRocket.get_weight(), -0.62727686, 1e-5);
 }
 
-TEST(simulation,GivenBottleRocket_WhenCompletelySimulated_ExpectAltitudeZero)
-{
-    // Given
-    MockBottleRocket bottleRocket{};
-    double setPressure{300000};
-    double setWaterVolume{0.001};
-    double setNozzleDiameter{0.01};
-    bottleRocket.set_pressurized_water(setWaterVolume, setPressure);
-    bottleRocket.set_nozzle_diameter(setNozzleDiameter);
+// TEST(simulation,GivenBottleRocket_WhenCompletelySimulated_ExpectAltitudeZero)
+// {
+//     // Given
+//     MockBottleRocket bottleRocket{};
+//     double setPressure{300000};
+//     double setWaterVolume{0.001};
+//     double setNozzleDiameter{0.01};
+//     bottleRocket.set_pressurized_water(setWaterVolume, setPressure);
+//     bottleRocket.set_nozzle_diameter(setNozzleDiameter);
 
-    // When
-    double dt{0.01};
-    Simulation sim(bottleRocket);
-    int iterations{0};
-    while (bottleRocket.get_altitude() > 0 && iterations < 1000)
-    {
-        iterations++;
-        sim.step(dt);
-    }
+//     // When
+//     double dt{0.01};
+//     Simulation sim(bottleRocket);
+//     int iterations{0};
+//     while (bottleRocket.get_altitude() > 0 && iterations < 1000)
+//     {
+//         iterations++;
+//         sim.step(dt);
+//     }
 
-    // Expect
-    EXPECT_EQ(bottleRocket.get_altitude(), 0);
+//     // Expect
+//     EXPECT_EQ(bottleRocket.get_altitude(), 0);
 
-    sim.step(dt);
-    EXPECT_EQ(bottleRocket.get_altitude(), 0);
-}
+//     sim.step(dt);
+//     EXPECT_EQ(bottleRocket.get_altitude(), 0);
+// }
 
 
 

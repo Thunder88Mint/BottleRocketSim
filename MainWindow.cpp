@@ -161,7 +161,7 @@ void MainWindow::updateSimulation()
     simulationTime += simulationTimeStep;
 
     updateStates();
-    ui->outputCurrentTime->setText(QString::number(simulationTime, 'f', 1) + " sec");
+    ui->outputCurrentTime->setText(QString::number(simulationTime, 'f', 2) + " sec");
 
     // Update Rocket Graphics position
     double altitude = rocket->get_altitude();

@@ -9,16 +9,11 @@ class MockBottleRocket : public BottleRocket
 {
 public:
     double get_nozzle_diameter() const { return nozzleDiameter; }
-    // double get_water_volume() const { return compute_water_volume(); }
     double get_air_volume() const { return compute_air_volume(); }
     double get_air_mass() const { return airMass; }
     double get_air_density() const { return compute_air_density(); }
     double get_total_mass() const { return compute_total_mass(); }
-    // double get_water_velocity() const { return compute_water_velocity(); }
-    // double get_water_mass_flow_rate() const { return compute_water_mass_flow_rate(); }
     double determine_chocked_air() const { return is_air_choked(); }
-    // double get_chocked_air_velocity() const { return compute_choked_air_velocity(); }
-    // double get_chocked_air_mass_flow_rate() const { return compute_choked_air_mass_flow_rate(); }
     double get_thrust() const { return compute_thrust(); }
     double get_drag_coeff() const { return dragCoeff; }
     double get_drag_force() const { return compute_drag(); }
@@ -321,7 +316,7 @@ TEST(simulation, GivenBottleRocketWithLittleWater_WhenStepping_ExpectTransitionT
     EXPECT_NEAR(bottleRocket.get_weight(), -0.68140149, 1e-5);
 }
 
-TEST(Disable_simulation, GivenBottleRocketWithLittleWater_WhenStepping3Times_ExpectTransitionToAirStage)
+TEST(simulation, GivenBottleRocketWithLittleWater_WhenStepping3Times_ExpectTransitionToAirStage)
 {
     // Given
     MockBottleRocket bottleRocket{};
@@ -358,6 +353,84 @@ TEST(Disable_simulation, GivenBottleRocketWithLittleWater_WhenStepping3Times_Exp
     EXPECT_NEAR(bottleRocket.get_drag_force(), -0.954103099, 1e-5);
     EXPECT_NEAR(bottleRocket.get_weight(), -0.674311152, 1e-5);
 }
+
+TEST(simulation,GivenBottleRocketWithLittleWater_WhenTransitioningFromAirToProjectileStages_ExpectZeroThrust)
+{
+    // Given
+    MockBottleRocket bottleRocket{};
+    double setPressure{300000};
+    double setWaterVolume{0.00002};
+    double setNozzleDiameter{0.01};
+    bottleRocket.set_pressurized_water(setWaterVolume, setPressure);
+    bottleRocket.set_nozzle_diameter(setNozzleDiameter);
+
+    // When
+    double dt{0.01};
+    Simulation sim(bottleRocket);
+    for (int i = 0; i < 12; ++i)
+    {
+        sim.step(dt);
+    }
+
+    // Expect
+    EXPECT_NEAR(bottleRocket.get_acceleration(), 107.4369904, 1e-5);
+    EXPECT_NEAR(bottleRocket.get_velocity(), 32.89325347, 1e-5);
+    EXPECT_NEAR(bottleRocket.get_altitude(), 2.709381224, 1e-5);
+    EXPECT_EQ(bottleRocket.get_water_mass(), 0);
+    EXPECT_NEAR(bottleRocket.get_air_mass(), 0.0042892, 1e-5);
+
+    // When
+    sim.step(dt);
+
+    // Expect
+    EXPECT_NEAR(bottleRocket.get_acceleration(), 89.40572048, 1e-5);
+    EXPECT_NEAR(bottleRocket.get_velocity(), 33.78731067, 1e-5);
+    EXPECT_NEAR(bottleRocket.get_altitude(), 3.047254331, 1e-5);
+    EXPECT_EQ(bottleRocket.get_water_mass(), 0);
+    EXPECT_EQ(bottleRocket.compute_water_volume(), 0);
+    EXPECT_EQ(bottleRocket.get_air_volume(), 0.002);
+    EXPECT_NEAR(bottleRocket.get_air_mass(), 0.0039622, 1e-5);
+    EXPECT_NEAR(bottleRocket.get_gage_air_pressure(),  74399.41, 1);
+    EXPECT_NEAR(bottleRocket.get_air_density(), 1.981077814, 1e-5);
+    EXPECT_NEAR(bottleRocket.get_total_mass(), 0.063962156, 1e-5);
+    EXPECT_EQ(bottleRocket.compute_water_velocity(), 0);
+    EXPECT_EQ(bottleRocket.compute_water_mass_flow_rate(), 0);
+    EXPECT_FALSE(bottleRocket.determine_chocked_air());
+    EXPECT_EQ(bottleRocket.compute_choked_air_velocity(), 0);
+    EXPECT_EQ(bottleRocket.compute_choked_air_mass_flow_rate(), 0);
+    EXPECT_EQ(bottleRocket.get_thrust(), 0);
+    EXPECT_NEAR(bottleRocket.get_drag_force(), -4.845421741, 1e-5);
+    EXPECT_NEAR(bottleRocket.get_weight(), -0.62727686, 1e-5);
+}
+
+TEST(simulation,GivenBottleRocket_WhenCompletelySimulated_ExpectAltitudeZero)
+{
+    // Given
+    MockBottleRocket bottleRocket{};
+    double setPressure{300000};
+    double setWaterVolume{0.001};
+    double setNozzleDiameter{0.01};
+    bottleRocket.set_pressurized_water(setWaterVolume, setPressure);
+    bottleRocket.set_nozzle_diameter(setNozzleDiameter);
+
+    // When
+    double dt{0.01};
+    Simulation sim(bottleRocket);
+    int iterations{0};
+    while (bottleRocket.get_altitude() > 0 && iterations < 1000)
+    {
+        iterations++;
+        sim.step(dt);
+    }
+
+    // Expect
+    EXPECT_EQ(bottleRocket.get_altitude(), 0);
+
+    sim.step(dt);
+    EXPECT_EQ(bottleRocket.get_altitude(), 0);
+}
+
+
 
 
 

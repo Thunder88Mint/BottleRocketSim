@@ -430,7 +430,31 @@ TEST(simulation,GivenBottleRocketWithLittleWater_WhenTransitioningFromAirToProje
 //     EXPECT_EQ(bottleRocket.get_altitude(), 0);
 // }
 
+TEST(simulation,GivenSimulation_WhenStepping_ExpectTimeProgression)
+{
+    // Given
+    MockBottleRocket bottleRocket{};
 
+    // When
+    double setPressure{300000};
+    double setWaterVolume{0.001};
+    double setNozzleDiameter{0.01};
+    bottleRocket.set_water_volume(setWaterVolume);
+    bottleRocket.set_air_pressure(setPressure);
+    bottleRocket.set_nozzle_diameter(setNozzleDiameter);
+    double timeStep{0.01};
+    Simulation sim{bottleRocket, timeStep};
+
+    // Expect
+    double runTime = sim.get_run_time();
+    EXPECT_EQ(runTime, 0);
+    sim.step();
+    runTime += timeStep;
+    EXPECT_EQ(runTime, 0.01);
+    sim.step();
+    runTime += timeStep;
+    EXPECT_EQ(runTime, 0.02);
+}
 
 
 

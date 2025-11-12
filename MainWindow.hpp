@@ -53,6 +53,8 @@ private:
     void resumeSimulation();
     void updateStates();
 
+    int graphicsFramesPerSecond{30};
+
 };
 
 #endif // MAINWINDOW_H

@@ -79,6 +79,8 @@ void MainWindow::disableInputFields()
     ui->inputAirPressure->setEnabled(false);
     ui->inputWaterVolume->setEnabled(false);
     ui->inputNozzleDiameter->setEnabled(false);
+
+    ui->inputSimulationTimeStep->setEnabled(false);
 }
 
 void MainWindow::enableInputFields()
@@ -87,6 +89,8 @@ void MainWindow::enableInputFields()
     ui->inputAirPressure->setEnabled(true);
     ui->inputWaterVolume->setEnabled(true);
     ui->inputNozzleDiameter->setEnabled(true);
+
+    ui->inputSimulationTimeStep->setEnabled(true);
 }
 
 void MainWindow::on_runButton_clicked()
@@ -120,8 +124,10 @@ void MainWindow::startSimulation()
         bottleRocket->set_nozzle_diameter(ui->inputNozzleDiameter->text().toDouble());
     }
 
-    simulation = std::make_unique<Simulation>(*rocket);
-    timer->start(50);
+    double timeStep = ui->inputSimulationTimeStep->text().toDouble();
+
+    simulation = std::make_unique<Simulation>(*rocket, timeStep);
+    timer->start(1/graphicsFramesPerSecond / 1000);
 }
 
 void MainWindow::pauseSimulation()
@@ -135,7 +141,7 @@ void MainWindow::resumeSimulation()
 {
     ui->runButton->setText(QString("PAUSE"));
 
-    timer->start(50);
+    timer->start(1/graphicsFramesPerSecond / 1000);
 }
 
 void MainWindow::on_resetButton_clicked()
@@ -154,13 +160,16 @@ void MainWindow::on_resetButton_clicked()
 
 void MainWindow::updateSimulation()
 {
-    static double simulationTime = 0.0;
-    double simulationTimeStep = ui->inputSimulationTimeStep->text().toDouble();
+    double graphicsTime = 1.0 / graphicsFramesPerSecond;
 
-    simulation->step(simulationTimeStep);
-    simulationTime += simulationTimeStep;
+    double targetSimTime = simulation->get_run_time() + graphicsTime;
+    while (simulation->get_run_time() + simulation->get_time_step() <= targetSimTime)
+    {
+        simulation->step();
+    }
 
     updateStates();
+    double simulationTime{simulation->get_run_time()};
     ui->outputCurrentTime->setText(QString::number(simulationTime, 'f', 2) + " sec");
 
     // Update Rocket Graphics position
@@ -206,7 +215,7 @@ void MainWindow::updateStates()
 
 void MainWindow::on_simulationSpeedSlider_valueChanged(int value)
 {
-    double baseInterval = 50.0; // ms
+    double baseInterval = 1/graphicsFramesPerSecond / 1000; // ms
     double speedFactor = static_cast<double>(value) / 100;
     int newInterval = static_cast<int>(baseInterval / speedFactor);
 

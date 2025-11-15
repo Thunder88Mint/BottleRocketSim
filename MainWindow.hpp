@@ -27,7 +27,8 @@ public:
 private slots:
     void on_runButton_clicked();
     void on_resetButton_clicked();
-    void updateSimulation();
+    void step_simulation();
+    void update_graphics();
     void on_simulationSpeedSlider_valueChanged(int value);
     void on_rocketTypeSelector_currentIndexChanged(int index);
 
@@ -37,7 +38,10 @@ private:
     std::unique_ptr<Simulation> simulation;
     std::unique_ptr<IRocket> rocket;
 
-    QTimer *timer;
+    QTimer *physicsTimer;
+    QTimer *graphicsTimer;
+    void startTimers();
+    void stopTimers();
 
     QGraphicsScene *scene;
     QGraphicsPixmapItem *rocketItem;
@@ -51,9 +55,13 @@ private:
     void startSimulation();
     void pauseSimulation();
     void resumeSimulation();
-    void updateStates();
+    void update_GUI_State_labels();
+
+    void checkEndSimulation();
+
 
     int graphicsFramesPerSecond{30};
+    double simSpeedMultiplier{1};
 
 };
 

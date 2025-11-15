@@ -21,9 +21,12 @@ MainWindow::MainWindow(QWidget *parent)
 {
     ui->setupUi(this);
 
+    physicsTimer = new QTimer(this);
+    connect(physicsTimer, &QTimer::timeout, this, &MainWindow::step_simulation);
 
-    timer = new QTimer(this);
-    connect(timer, &QTimer::timeout, this, &MainWindow::updateSimulation);
+    graphicsTimer = new QTimer(this);
+    connect(graphicsTimer, &QTimer::timeout, this, &MainWindow::update_graphics);
+
 
     connect(ui->simulationSpeedSlider, &QSlider::valueChanged,
             this, &MainWindow::on_simulationSpeedSlider_valueChanged);
@@ -111,6 +114,36 @@ void MainWindow::on_runButton_clicked()
     }
 }
 
+
+int compute_effective_physicsTimer_interval(double simulationTimeStep, double simSpeedMultiplier)
+{
+    int baseInterval = static_cast<int>(simulationTimeStep * 1000.0);
+
+    int effectiveInterval = static_cast<int>(baseInterval / simSpeedMultiplier);
+    if (effectiveInterval < 1)
+        effectiveInterval = 1;
+
+    return effectiveInterval;
+}
+
+
+void MainWindow::startTimers()
+{
+    double simulationTimeStep = ui->inputSimulationTimeStep->text().toDouble();
+    int effectiveInterval = compute_effective_physicsTimer_interval(simulationTimeStep, simSpeedMultiplier);
+    physicsTimer->start(effectiveInterval);
+
+    graphicsTimer->start(1000/graphicsFramesPerSecond);
+}
+
+
+void MainWindow::stopTimers()
+{
+    physicsTimer->stop();
+    graphicsTimer->stop();
+}
+
+
 void MainWindow::startSimulation()
 {
     disableInputFields();
@@ -127,26 +160,30 @@ void MainWindow::startSimulation()
     double timeStep = ui->inputSimulationTimeStep->text().toDouble();
 
     simulation = std::make_unique<Simulation>(*rocket, timeStep);
-    timer->start(1/graphicsFramesPerSecond / 1000);
+
+    startTimers();
 }
+
 
 void MainWindow::pauseSimulation()
 {
     ui->runButton->setText(QString("RESUME"));
 
-    timer->stop();
+    stopTimers();
 }
+
 
 void MainWindow::resumeSimulation()
 {
     ui->runButton->setText(QString("PAUSE"));
 
-    timer->start(1/graphicsFramesPerSecond / 1000);
+    startTimers();
 }
+
 
 void MainWindow::on_resetButton_clicked()
 {
-    timer->stop();
+    stopTimers();
 
     enableInputFields();
 
@@ -158,34 +195,41 @@ void MainWindow::on_resetButton_clicked()
     ui->runButton->setText(QString("LAUNCH"));
 }
 
-void MainWindow::updateSimulation()
+
+void MainWindow::step_simulation()
 {
-    double graphicsTime = 1.0 / graphicsFramesPerSecond;
+    simulation->step();
 
-    double targetSimTime = simulation->get_run_time() + graphicsTime;
-    while (simulation->get_run_time() + simulation->get_time_step() <= targetSimTime)
-    {
-        simulation->step();
-    }
+    update_GUI_State_labels();
 
-    updateStates();
     double simulationTime{simulation->get_run_time()};
     ui->outputCurrentTime->setText(QString::number(simulationTime, 'f', 2) + " sec");
 
-    // Update Rocket Graphics position
+    checkEndSimulation();
+}
+
+
+void MainWindow::checkEndSimulation()
+{
     double altitude = rocket->get_altitude();
-    double pixelY = 300 - altitude * 10;
-    rocketItem->setPos(75, pixelY);
-
-
-    if (altitude <= 0.0 && simulationTime > 0)
+    if (altitude <= 0.0)
     {
-        timer->stop();
+        stopTimers();
         ui->outputLabel->setText("Rocket landed!");
     }
 }
 
-void MainWindow::updateStates()
+
+void MainWindow::update_graphics()
+{
+    // Update Rocket Graphics position
+    double altitude = rocket->get_altitude();
+    double pixelY = 300 - altitude * 10;
+    rocketItem->setPos(75, pixelY);
+}
+
+
+void MainWindow::update_GUI_State_labels()
 {
     ui->outputAltitude->setText(QString::number(rocket->get_altitude(), 'f', 1) + " m");
     ui->outputSpeed->setText(QString::number(rocket->get_velocity(), 'f', 1) + " m/s");
@@ -193,9 +237,6 @@ void MainWindow::updateStates()
     ui->outputPositionZ->setText(QString::number(rocket->get_altitude(), 'f', 2));
     ui->outputVelocityZ->setText(QString::number(rocket->get_velocity(), 'f', 2));
     ui->outputAccelerationZ->setText(QString::number(rocket->get_acceleration(), 'f', 2));
-
-
-
 
     if (BottleRocket* bottleRocket = dynamic_cast<BottleRocket*>(rocket.get()))
     {
@@ -210,24 +251,48 @@ void MainWindow::updateStates()
 }
 
 
-
-
-
 void MainWindow::on_simulationSpeedSlider_valueChanged(int value)
 {
-    double baseInterval = 1/graphicsFramesPerSecond / 1000; // ms
-    double speedFactor = static_cast<double>(value) / 100;
-    int newInterval = static_cast<int>(baseInterval / speedFactor);
+    int sliderMin = ui->simulationSpeedSlider->minimum();
+    int sliderMax = ui->simulationSpeedSlider->maximum();
+    double sliderMid = (sliderMin + sliderMax) / 2.0;
 
-    if (timer->isActive())
+    double maxMultiplier{10.0};
+    double minMultiplier{0.1};
+
+    if (value < sliderMid)
     {
-        timer->setInterval(newInterval);
+        double multiplierMap{(value - sliderMin) / (sliderMid - sliderMin)};
+        simSpeedMultiplier = minMultiplier + multiplierMap * (1 - minMultiplier);
+    }
+    else if (value > sliderMid)
+    {
+        double multiplierMap{(value - sliderMid) / (sliderMax - sliderMid)};
+        simSpeedMultiplier = 1 + multiplierMap * (maxMultiplier - 1);
+    }
+    else
+    {
+        simSpeedMultiplier = 1.0;
     }
 
-    ui->outputSimulationSpeedMultiplier->setText(
-        QString("Speed: x%1").arg(speedFactor, 0, 'f', 2)
-        );
+    if (physicsTimer->isActive())
+    {
+        double simulationTimeStep = ui->inputSimulationTimeStep->text().toDouble();
+        int effectiveInterval = compute_effective_physicsTimer_interval(simulationTimeStep, simSpeedMultiplier);
+        physicsTimer->setInterval(effectiveInterval);
+    }
+
+    ui->outputSimulationSpeedMultiplier->setText("Speed: " + QString::number(simSpeedMultiplier, 'f', 2) + "x");
 }
+
+
+
+
+
+
+
+
+
 
 
 

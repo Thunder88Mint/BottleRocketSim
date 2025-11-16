@@ -9,6 +9,7 @@ public:
     BottleRocket();
 
     void step(double dt) override;
+    void reset() override;
 
     // Get States
     double get_mass() const override;

@@ -35,8 +35,6 @@ MainWindow::MainWindow(QWidget *parent)
     // Setup default rocket
     on_rocketTypeSelector_currentIndexChanged(ui->rocketTypeSelector->currentIndex());
 
-
-
     // --- Set up scene ---
     scene = new QGraphicsScene(this);
     ui->graphicsViewRocket->setScene(scene);
@@ -45,10 +43,6 @@ MainWindow::MainWindow(QWidget *parent)
     // --- Load rocket image ---
     QPixmap rocketPixmap("bottleRocketImage.jpg");
     rocketPixmap = rocketPixmap.scaled(50, 100, Qt::KeepAspectRatio, Qt::SmoothTransformation);
-
-    // QTransform transform;
-    // transform.rotate(180);
-    // QPixmap rotatedPixmap = rocketPixmap.transformed(transform);
 
     rocketItem = new QGraphicsPixmapItem(rocketPixmap);
 
@@ -201,6 +195,13 @@ void MainWindow::on_resetButton_clicked()
     ui->outputCurrentTime->setText("0 sec");
 
     ui->runButton->setText(QString("LAUNCH"));
+
+    if (rocket)
+    {
+        rocket->reset();
+    }
+    update_rocket_position_graphics();
+    update_GUI_State_labels();
 }
 
 

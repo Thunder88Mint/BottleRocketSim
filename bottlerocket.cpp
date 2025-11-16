@@ -256,7 +256,14 @@ double BottleRocket::get_acceleration() const
 }
 
 
-
+void BottleRocket::reset()
+{
+    altitude = 0;
+    velocity = 0;
+    acceleration = 0;
+    waterMass = 0;
+    airMass = 0;
+}
 
 
 

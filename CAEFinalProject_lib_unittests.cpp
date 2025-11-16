@@ -456,8 +456,27 @@ TEST(simulation,GivenSimulation_WhenStepping_ExpectTimeProgression)
     EXPECT_EQ(runTime, 0.02);
 }
 
+TEST(bottlerocket,GivenBottleRocket_WhenReseting_ExpectedZeroStates)
+{
+    // Given
+    MockBottleRocket bottleRocket{};
+    double setPressure{300000};
+    double setWaterVolume{0.001};
+    double setNozzleDiameter{0.01};
+    bottleRocket.set_pressurized_water(setWaterVolume, setPressure);
+    bottleRocket.set_nozzle_diameter(setNozzleDiameter);
+    bottleRocket.step(0.01);
 
+    // When
+    bottleRocket.reset();
 
+    // Expect
+    EXPECT_EQ(bottleRocket.get_altitude(), 0);
+    EXPECT_EQ(bottleRocket.get_velocity(), 0);
+    EXPECT_EQ(bottleRocket.get_acceleration(), 0);
+    EXPECT_EQ(bottleRocket.get_air_mass(), 0);
+    EXPECT_EQ(bottleRocket.get_water_mass(), 0);
+}
 
 
 

@@ -25,7 +25,7 @@ MainWindow::MainWindow(QWidget *parent)
     connect(physicsTimer, &QTimer::timeout, this, &MainWindow::step_simulation);
 
     graphicsTimer = new QTimer(this);
-    connect(graphicsTimer, &QTimer::timeout, this, &MainWindow::update_graphics);
+    connect(graphicsTimer, &QTimer::timeout, this, &MainWindow::update_rocket_position_graphics);
 
 
     connect(ui->simulationSpeedSlider, &QSlider::valueChanged,
@@ -46,13 +46,17 @@ MainWindow::MainWindow(QWidget *parent)
     QPixmap rocketPixmap("bottleRocketImage.jpg");
     rocketPixmap = rocketPixmap.scaled(50, 100, Qt::KeepAspectRatio, Qt::SmoothTransformation);
 
+    // QTransform transform;
+    // transform.rotate(180);
+    // QPixmap rotatedPixmap = rocketPixmap.transformed(transform);
+
     rocketItem = new QGraphicsPixmapItem(rocketPixmap);
-    rocketItem->setPos(75, 300);  // starting position
+
+    rocketItem->setTransformOriginPoint(rocketPixmap.width()/2, rocketPixmap.height()/2);
+    rocketItem->setRotation(180);
+
+    update_rocket_position_graphics();
     scene->addItem(rocketItem);
-
-
-    rocketY = 300;
-
 }
 
 
@@ -63,20 +67,21 @@ void MainWindow::on_rocketTypeSelector_currentIndexChanged(int index)
     {
     case 0: // Bottle Rocket
         rocket = std::make_unique<BottleRocket>();
-        setupInputsForBottleRocket();
+        setup_gui_inputs_for_bottle_rocket();
         break;
     }
 }
 
 
-void MainWindow::setupInputsForBottleRocket()
+void MainWindow::setup_gui_inputs_for_bottle_rocket()
 {
     ui->inputAirPressure->setVisible(true);
     ui->inputWaterVolume->setVisible(true);
     ui->inputNozzleDiameter->setVisible(true);
 }
 
-void MainWindow::disableInputFields()
+
+void MainWindow::disable_gui_input_fields()
 {
     ui->rocketTypeSelector->setEnabled(false);
     ui->inputAirPressure->setEnabled(false);
@@ -86,7 +91,8 @@ void MainWindow::disableInputFields()
     ui->inputSimulationTimeStep->setEnabled(false);
 }
 
-void MainWindow::enableInputFields()
+
+void MainWindow::enable_gui_input_fields()
 {
     ui->rocketTypeSelector->setEnabled(true);
     ui->inputAirPressure->setEnabled(true);
@@ -102,15 +108,15 @@ void MainWindow::on_runButton_clicked()
 
     if (buttonLabel == "LAUNCH")
     {
-        startSimulation();
+        start_simulation();
     }
     else if (buttonLabel == "PAUSE")
     {
-        pauseSimulation();
+        pause_simulation();
     }
     else if (buttonLabel == "RESUME")
     {
-        resumeSimulation();
+        resume_simulation();
     }
 }
 
@@ -127,7 +133,7 @@ int compute_effective_physicsTimer_interval(double simulationTimeStep, double si
 }
 
 
-void MainWindow::startTimers()
+void MainWindow::start_timers()
 {
     double simulationTimeStep = ui->inputSimulationTimeStep->text().toDouble();
     int effectiveInterval = compute_effective_physicsTimer_interval(simulationTimeStep, simSpeedMultiplier);
@@ -137,16 +143,16 @@ void MainWindow::startTimers()
 }
 
 
-void MainWindow::stopTimers()
+void MainWindow::stop_timers()
 {
     physicsTimer->stop();
     graphicsTimer->stop();
 }
 
 
-void MainWindow::startSimulation()
+void MainWindow::start_simulation()
 {
-    disableInputFields();
+    disable_gui_input_fields();
     ui->runButton->setText(QString("PAUSE"));
 
     if (BottleRocket* bottleRocket = dynamic_cast<BottleRocket*>(rocket.get()))
@@ -161,31 +167,33 @@ void MainWindow::startSimulation()
 
     simulation = std::make_unique<Simulation>(*rocket, timeStep);
 
-    startTimers();
+    start_timers();
 }
 
 
-void MainWindow::pauseSimulation()
+void MainWindow::pause_simulation()
 {
     ui->runButton->setText(QString("RESUME"));
 
-    stopTimers();
+    stop_timers();
 }
 
 
-void MainWindow::resumeSimulation()
+void MainWindow::resume_simulation()
 {
     ui->runButton->setText(QString("PAUSE"));
 
-    startTimers();
+    start_timers();
 }
 
 
 void MainWindow::on_resetButton_clicked()
 {
-    stopTimers();
+    stop_timers();
 
-    enableInputFields();
+    enable_gui_input_fields();
+
+    update_rocket_position_graphics();
 
     ui->outputLabel->setText("Simulation was reset");
     ui->outputAltitude->setText("0 m");
@@ -205,27 +213,28 @@ void MainWindow::step_simulation()
     double simulationTime{simulation->get_run_time()};
     ui->outputCurrentTime->setText(QString::number(simulationTime, 'f', 2) + " sec");
 
-    checkEndSimulation();
+    check_end_simulation();
 }
 
 
-void MainWindow::checkEndSimulation()
+void MainWindow::check_end_simulation()
 {
     double altitude = rocket->get_altitude();
     if (altitude <= 0.0)
     {
-        stopTimers();
+        stop_timers();
         ui->outputLabel->setText("Rocket landed!");
     }
 }
 
 
-void MainWindow::update_graphics()
+void MainWindow::update_rocket_position_graphics()
 {
-    // Update Rocket Graphics position
+    double groundLevelPixel{300};
+    double pixelsPerMeter{10};
     double altitude = rocket->get_altitude();
-    double pixelY = 300 - altitude * 10;
-    rocketItem->setPos(75, pixelY);
+    double rocketYpixelLocation{groundLevelPixel - altitude * pixelsPerMeter};
+    rocketItem->setPos(75, rocketYpixelLocation);
 }
 
 

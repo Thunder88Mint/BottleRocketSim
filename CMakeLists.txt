@@ -26,14 +26,17 @@ target_compile_features(${PROJECT_NAME}_lib PRIVATE cxx_std_20)
 
 
 #Create GUI
-add_executable(${PROJECT_NAME}
-    resources.qrc)
+add_executable(${PROJECT_NAME})
 target_sources(${PROJECT_NAME}
     PRIVATE
         main.cpp
         MainWindow.hpp
         MainWindow.cpp
         MainWindow.ui
+        resources.qrc
+        igraphics.h
+        graphics2d.hpp
+        graphics2d.cpp
 )
 
 target_include_directories(${PROJECT_NAME}

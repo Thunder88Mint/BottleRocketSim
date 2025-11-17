@@ -3,9 +3,9 @@
 
 #include <QGraphicsPixmapItem>
 
-
 class IGraphics {
 public:
+    IGraphics() = default;
     virtual ~IGraphics() = default;
 
     virtual void initialize_graphics(QWidget* container) = 0;

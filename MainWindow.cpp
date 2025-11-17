@@ -5,9 +5,7 @@
 #include <QTimer>
 
 #include "bottlerocket.hpp"
-
-#include <iostream>
-
+#include "graphics2d.hpp"
 
 MainWindow::~MainWindow()
 {
@@ -35,29 +33,14 @@ MainWindow::MainWindow(QWidget *parent)
     // Setup default rocket
     on_rocketTypeSelector_currentIndexChanged(ui->rocketTypeSelector->currentIndex());
 
-    // --- Set up scene ---
-    scene = new QGraphicsScene(this);
-    ui->graphicsViewRocket->setScene(scene);
-    int sceneWidth{200};
-    int sceneHeight{400};
-    scene->setSceneRect(0, 0, sceneWidth, sceneHeight);
-
-    // --- Load rocket image ---
-    QPixmap rocketPixmap("bottleRocketImage.jpg");
-    rocketPixmap = rocketPixmap.scaled(50, 100, Qt::KeepAspectRatio, Qt::SmoothTransformation);
-
-    rocketItem = new QGraphicsPixmapItem(rocketPixmap);
-    rocketItem->setTransformOriginPoint(rocketPixmap.width()/2, rocketPixmap.height()/2);
-    rocketItem->setRotation(180);
-
-    update_rocket_position_graphics();
-    scene->addItem(rocketItem);
+    // Graphics
+    graphics = std::make_unique<Graphics2d>();
+    graphics->initialize_graphics(ui->graphicsViewRocket);
 }
 
 
 void MainWindow::on_rocketTypeSelector_currentIndexChanged(int index)
 {
-    std::cout << "Checkpoint Made";
     switch(index)
     {
     case 0: // Bottle Rocket
@@ -232,11 +215,8 @@ void MainWindow::check_end_simulation()
 
 void MainWindow::update_rocket_position_graphics()
 {
-    double groundLevelPixel{300};
-    double pixelsPerMeter{10};
     double altitude = rocket->get_altitude();
-    double rocketYpixelLocation{groundLevelPixel - altitude * pixelsPerMeter};
-    rocketItem->setPos(75, rocketYpixelLocation);
+    graphics->update_graphics(altitude);
 }
 
 

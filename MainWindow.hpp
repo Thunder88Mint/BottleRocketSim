@@ -9,6 +9,7 @@
 #include <QGraphicsPixmapItem>
 
 #include "simulation.hpp"
+#include "graphics2d.hpp"
 
 
 namespace Ui {
@@ -35,6 +36,7 @@ private:
     Ui::MainWindow *ui;
     std::unique_ptr<Simulation> simulation;
     std::unique_ptr<IRocket> rocket;
+    std::unique_ptr<IGraphics> graphics;
 
     // Timers
     QTimer *physicsTimer;

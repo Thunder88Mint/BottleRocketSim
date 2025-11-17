@@ -9,7 +9,7 @@
 #include <QGraphicsPixmapItem>
 
 #include "simulation.hpp"
-#include "graphics2d.hpp"
+#include "igraphics.h"
 
 
 namespace Ui {
@@ -60,9 +60,6 @@ private:
 
     // Graphics
     void update_rocket_position_graphics();
-    QGraphicsScene *scene;
-    QGraphicsPixmapItem *rocketItem;
-    // double rocketY;
     int graphicsFramesPerSecond{30};
 };
 

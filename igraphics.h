@@ -10,7 +10,6 @@ public:
 
     virtual void initialize_graphics(QWidget* container) = 0;
     virtual void update_graphics(double altitude) = 0;
-
 };
 
 

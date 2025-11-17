@@ -37,6 +37,8 @@ target_sources(${PROJECT_NAME}
         igraphics.h
         graphics2d.hpp
         graphics2d.cpp
+        graphics3dvtk.hpp
+        graphics3dvtk.cpp
 )
 
 target_include_directories(${PROJECT_NAME}

@@ -23,11 +23,13 @@ Graphics2d::~Graphics2d()
 
 void Graphics2d::initialize_graphics(QWidget* container)
 {
+    // Scene
     scene = new QGraphicsScene(container);
     double sceneWidth{200};
     double sceneHeight{400};
     scene->setSceneRect(0, 0, sceneWidth, sceneHeight);
 
+    // Graphics View
     QGraphicsView* view = new QGraphicsView(container);
     view->setScene(scene);
     view->setMinimumHeight(sceneHeight);
@@ -37,6 +39,7 @@ void Graphics2d::initialize_graphics(QWidget* container)
     layout->addWidget(view, 0, 0);
     container->setLayout(layout);
 
+    // Actor
     add_rocket_2_scene();
     update_graphics(0);
 }

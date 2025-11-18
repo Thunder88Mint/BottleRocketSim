@@ -40,7 +40,7 @@ MainWindow::MainWindow(QWidget *parent)
     on_rocketTypeSelector_currentIndexChanged(ui->rocketTypeSelector->currentIndex());
 
     // Graphics
-    bool use2D{true};
+    bool use2D{false};
     if (use2D)
     {
         graphics = std::make_unique<Graphics2d>();

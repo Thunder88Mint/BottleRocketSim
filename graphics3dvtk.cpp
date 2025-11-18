@@ -1,9 +1,9 @@
 #include "graphics3dvtk.hpp"
 
-graphics3dVTK::graphics3dVTK() {}
+Graphics3dVTK::Graphics3dVTK() {}
 
 
-void graphics3dVTK::initialize_graphics(QWidget* container)
+void Graphics3dVTK::initialize_graphics(QWidget* container)
 {
 
 }
@@ -22,7 +22,7 @@ void graphics3dVTK::initialize_graphics(QWidget* container)
 
 
 
-void graphics3dVTK::update_graphics(double altitude)
+void Graphics3dVTK::update_graphics(double altitude)
 {
 
 }

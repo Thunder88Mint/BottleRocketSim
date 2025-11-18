@@ -3,9 +3,14 @@
 
 #include <QPixmap>
 #include <QTimer>
+#include <QGraphicsView>
+#include <QGridLayout>
 
 #include "bottlerocket.hpp"
+#include "igraphics.h"
 #include "graphics2d.hpp"
+#include "graphics3dvtk.hpp"
+
 
 MainWindow::~MainWindow()
 {
@@ -19,6 +24,7 @@ MainWindow::MainWindow(QWidget *parent)
 {
     ui->setupUi(this);
 
+    // Timers
     physicsTimer = new QTimer(this);
     connect(physicsTimer, &QTimer::timeout, this, &MainWindow::step_simulation);
 
@@ -34,8 +40,16 @@ MainWindow::MainWindow(QWidget *parent)
     on_rocketTypeSelector_currentIndexChanged(ui->rocketTypeSelector->currentIndex());
 
     // Graphics
-    graphics = std::make_unique<Graphics2d>();
-    graphics->initialize_graphics(ui->graphicsViewRocket);
+    bool use2D{true};
+    if (use2D)
+    {
+        graphics = std::make_unique<Graphics2d>();
+    }
+    else
+    {
+        graphics = std::make_unique<Graphics3dVTK>();
+    }
+    graphics->initialize_graphics(ui->graphicsFrame);
 }
 
 

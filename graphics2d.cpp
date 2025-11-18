@@ -2,6 +2,7 @@
 
 #include <QGraphicsPixmapItem>
 #include <QGraphicsView>
+#include <QGridLayout>
 
 
 Graphics2d::~Graphics2d()
@@ -22,17 +23,21 @@ Graphics2d::~Graphics2d()
 
 void Graphics2d::initialize_graphics(QWidget* container)
 {
-    QGraphicsView* view = dynamic_cast<QGraphicsView*>(container);
-
-    // --- Set up scene ---
-    scene = new QGraphicsScene();
-    int sceneWidth{200};
-    int sceneHeight{400};
+    scene = new QGraphicsScene(container);
+    double sceneWidth{200};
+    double sceneHeight{400};
     scene->setSceneRect(0, 0, sceneWidth, sceneHeight);
+
+    QGraphicsView* view = new QGraphicsView(container);
     view->setScene(scene);
+    view->setMinimumHeight(sceneHeight);
+    view->setMinimumWidth(sceneWidth);
+
+    QGridLayout* layout = new QGridLayout(container);
+    layout->addWidget(view, 0, 0);
+    container->setLayout(layout);
 
     add_rocket_2_scene();
-
     update_graphics(0);
 }
 

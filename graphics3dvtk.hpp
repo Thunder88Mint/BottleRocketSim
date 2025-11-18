@@ -5,11 +5,11 @@
 #include <QGraphicsPixmapItem>
 
 
-class graphics3dVTK : public IGraphics
+class Graphics3dVTK : public IGraphics
 {
 public:
-    graphics3dVTK();
-    ~graphics3dVTK() = default;
+    Graphics3dVTK();
+    ~Graphics3dVTK() = default;
 
     void initialize_graphics(QWidget* container);
     void update_graphics(double altitude);

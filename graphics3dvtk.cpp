@@ -3,6 +3,7 @@
 
 #include <QVTKOpenGLNativeWidget.h>
 #include <QGridLayout>
+#include <numbers>
 
 // VTK Pipeline Libaries
 #include <vtkSmartPointer.h>
@@ -41,8 +42,8 @@ void Graphics3dVTK::setup_vtk_pipeline()
 
     // Objects
     vtkSmartPointer<vtkCylinderSource> rocket = vtkSmartPointer<vtkCylinderSource>::New();
-    double rocketHeight{2.0};
-    rocket->SetRadius(0.5);
+    double rocketHeight{0.254};
+    rocket->SetRadius(0.10668/2);
     rocket->SetHeight(rocketHeight);
     rocket->SetResolution(36);
 
@@ -69,6 +70,7 @@ void Graphics3dVTK::setup_vtk_pipeline()
     vtkSmartPointer<vtkActor> planetActor = vtkSmartPointer<vtkActor>::New();
     planetActor->SetMapper(planetMapper);
     planetActor->GetProperty()->SetColor(0.4, 0.8, 0.4);
+    planetActor->GetProperty()->LightingOff();
 
     // Renderer
     vtkSmartPointer<vtkRenderer> mRenderer = vtkSmartPointer<vtkRenderer>::New();
@@ -76,13 +78,19 @@ void Graphics3dVTK::setup_vtk_pipeline()
     mRenderer->AddActor(planetActor);
 
     mRenderer->GradientBackgroundOn();
+    // sky blue: 0.52, 0.8, 0.98
+    // light blue: 0.9, 0.95, 1
+    // dark Sky blue: 0, 15/255, 30/255
     mRenderer->SetBackground(0.52, 0.8, 0.98);
-    mRenderer->SetBackground2(0.9, 0.95, 1);
+    mRenderer->SetBackground2(0, 0.5, 0.6);
 
     // Camera
     vtkCamera* camera = mRenderer->GetActiveCamera();
-    camera->SetPosition(80, 0, 4);
-    camera->SetFocalPoint(0, 0, 10);
+    double viewDistance{30};
+    camera->SetPosition(viewDistance, 0, 1.8);
+    double pi{std::numbers::pi};
+    double viewAngle{10};
+    camera->SetFocalPoint(viewDistance-std::cos(viewAngle * pi/180), 0, 1.8+std::sin(viewAngle * pi/180));
     camera->SetViewUp(0, 0, 1);
 
     // Render Window
@@ -96,6 +104,6 @@ void Graphics3dVTK::setup_vtk_pipeline()
 
 void Graphics3dVTK::update_graphics(double altitude)
 {
-    rocketActor->SetPosition(0, 0, 1.0 + altitude);
+    rocketActor->SetPosition(0, 0, 0.254 + altitude);  // fix hard coded number
     mQVtkWidget->renderWindow()->Render();
 }

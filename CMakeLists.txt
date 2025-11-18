@@ -40,6 +40,7 @@ target_sources(${PROJECT_NAME}
         graphics3dvtk.hpp
         graphics3dvtk.cpp
 )
+target_compile_features(${PROJECT_NAME} PRIVATE cxx_std_20)
 
 target_include_directories(${PROJECT_NAME}
     PRIVATE

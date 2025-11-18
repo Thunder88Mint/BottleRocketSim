@@ -14,7 +14,7 @@
    <string>MainWindow</string>
   </property>
   <widget class="QWidget" name="centralwidget">
-   <layout class="QVBoxLayout" name="verticalLayout_2">
+   <layout class="QVBoxLayout" name="verticalLayout_2" stretch="0,1,0">
     <item>
      <layout class="QHBoxLayout" name="horizontalLayout_4">
       <item>
@@ -118,6 +118,9 @@
       </property>
       <property name="frameShadow">
        <enum>QFrame::Shadow::Raised</enum>
+      </property>
+      <property name="lineWidth">
+       <number>-2</number>
       </property>
      </widget>
     </item>

@@ -47,9 +47,10 @@ void Graphics3dVTK::setup_vtk_pipeline()
     rocket->SetResolution(36);
 
     vtkSmartPointer<vtkPlaneSource> planet = vtkSmartPointer<vtkPlaneSource>::New();
-    planet->SetOrigin(-5, -5, 0);
-    planet->SetPoint1(5, -5, 0);
-    planet->SetPoint2(-5, 5, 0);
+    double groundSideLength{1000};
+    planet->SetOrigin(-groundSideLength/2, -groundSideLength/2, 0);
+    planet->SetPoint1(groundSideLength/2, -groundSideLength/2, 0);
+    planet->SetPoint2(-groundSideLength/2, groundSideLength/2, 0);
     planet->Update();
 
     // Mappers

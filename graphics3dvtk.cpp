@@ -81,8 +81,8 @@ void Graphics3dVTK::setup_vtk_pipeline()
 
     // Camera
     vtkCamera* camera = mRenderer->GetActiveCamera();
-    camera->SetPosition(5, 5, 5);
-    camera->SetFocalPoint(0, 0, 0);
+    camera->SetPosition(80, 0, 4);
+    camera->SetFocalPoint(0, 0, 10);
     camera->SetViewUp(0, 0, 1);
 
     // Render Window
@@ -91,8 +91,6 @@ void Graphics3dVTK::setup_vtk_pipeline()
 
     // Connect Widget
     mQVtkWidget->setRenderWindow(window);
-
-    mRenderer->ResetCamera();
 }
 
 

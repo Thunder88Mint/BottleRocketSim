@@ -17,7 +17,6 @@ public:
     double get_velocity() const override;
     double get_acceleration() const override;
     double get_water_mass() const;
-    // double getWaterVolume() const;
     double get_gage_air_pressure() const;
 
     // Setters
@@ -78,5 +77,9 @@ protected:
 
 #endif // BOTTLEROCKET_HPP
 
-
+// Utility Functions
 double get_variable_sign(const double var);
+double compute_absolute_pressure(double gagePressure, double atmosphereicPressure);
+double compute_area_circle(double diameter);
+
+

@@ -4,6 +4,7 @@
 
 #include <stdexcept>
 
+#include "bottlerocketutility.hpp"
 
 BottleRocket::BottleRocket()
 {
@@ -51,7 +52,7 @@ void BottleRocket::set_nozzle_diameter(double diameter)
 
 double BottleRocket::compute_water_volume() const
 {
-    return waterMass / waterDensity;
+    return calculate_water_volume_given_mass(waterMass);
 }
 
 double BottleRocket::compute_air_volume() const
@@ -61,7 +62,10 @@ double BottleRocket::compute_air_volume() const
 
 double BottleRocket::compute_air_gage_pressure() const
 {
-    return airMass * gasConstant * atmosphereicTemperature / compute_air_volume() - atmosphereicPressure;
+    // return airMass * gasConstant * atmosphereicTemperature / compute_air_volume() - atmosphereicPressure;
+    double airVolume{compute_air_volume()};
+    double absolutePressure{compute_pressure_given_idealGasLaw(airVolume, airMass, gasConstant, atmosphereicTemperature)};
+    return absolutePressure - atmosphereicPressure;
 }
 
 double BottleRocket::compute_abs_air_pressure() const
@@ -175,6 +179,7 @@ double BottleRocket::compute_bottle_crossSectional_area() const
     return compute_area_circle(bottleDiameter);
 }
 
+// Need to Remove
 double BottleRocket::compute_atmosphereic_density() const
 {
     return atmosphereicPressure / (gasConstant * atmosphereicTemperature);

@@ -3,6 +3,8 @@
 
 #include "bottlerocket.hpp"
 #include "simulation.hpp"
+#include "environment.hpp"
+#include "bottlerocketutility.hpp"
 
 
 class MockBottleRocket : public BottleRocket
@@ -740,8 +742,69 @@ TEST_F(testBottleRock, GivenBottleRocket_WhenReseting_ExpectedZeroStates)
 // test with only pressurized air, no water
 
 
+TEST(environment,GivenEnvironment_WhenInitializing_ExpectInitialValues)
+{
+    // Given
+    double atmPressure{84800}; // Pa
+    double atmTemp{280}; // K
+    environment atmosphere(atmPressure, atmTemp);
+
+    // Expect
+    EXPECT_EQ(atmosphere.get_pressure(), 84800);
+    EXPECT_EQ(atmosphere.get_temperature(), 280);
+}
+
+TEST(environment,GivenPressureTempAndGasConstant_WhenUsingIdealGasLaw_ExpectDensity)
+{
+    // Given
+    double atmPressure{84800}; // Pa
+    double atmTemp{280}; // K
+    double gasConstant{287}; // J/kg K
+
+    // Expect
+    double atmDensity{calculate_density_idealGasLaw(atmPressure, atmTemp, gasConstant)};
+    EXPECT_NEAR(atmDensity, 1.05525, 1e-5);
+}
+
+TEST(bottleRocketUtility,GivenWaterMass_ExpectWaterVolume)
+{
+    // Given
+    double waterMass{1};
+
+    // Expect
+    double waterVolume{calculate_water_volume_given_mass(waterMass)};
+    EXPECT_NEAR(waterVolume, 0.00100200400801603, 1e-5);
+}
+
+TEST(bottleRocketUtility,GivenMassGasConstantTemperatureVolume_WhenUsingIdealGasLaw_ExpectPressure)
+{
+    // Given
+    double mass{1};
+    double gasConstant{287};
+    double temperature{280};
+    double volume{1};
+
+    // Expect
+    double pressure{compute_pressure_given_idealGasLaw(volume, mass, gasConstant,temperature)};
+    EXPECT_NEAR(pressure,80360,1);
+}
+
+TEST(bottleRocketUtility,GivenAbsolutePressureAndAtmosphereicPressure_ExpectGagePressure)
+{
+    // Given
+    double absolutePressure{14};
+    double atmosphereicPressure{10};
+
+    // Expect
+    double gagePressure{compute_gage_pressure(absolutePressure, atmosphereicPressure)};
+    EXPECT_EQ(gagePressure, 4);
+}
 
 
+// TEST(a,b)
+// {
+
+// }
 
 
 
@@ -767,3 +830,11 @@ TEST_F(testBottleRock, GivenBottleRocket_WhenReseting_ExpectedZeroStates)
 // {
 
 // }
+
+// TEST(a,b)
+// {
+
+// }
+
+
+

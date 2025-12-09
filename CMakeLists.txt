@@ -12,7 +12,9 @@ SET(CMAKE_AUTORCC ON)
 
 
 #Create Library
-add_library(${PROJECT_NAME}_lib)
+add_library(${PROJECT_NAME}_lib
+    bottlerocketutility.hpp bottlerocketutility.cpp
+    environment.hpp environment.cpp)
 target_sources(${PROJECT_NAME}_lib
     PRIVATE
         simulation.cpp
@@ -56,11 +58,10 @@ target_link_libraries(${PROJECT_NAME}
 )
 
 #Create Library Unit tests
-add_executable(${PROJECT_NAME}_lib_unittests
-    CAEFinalProject_lib_unittests.cpp)
+add_executable(${PROJECT_NAME}_lib_unittests)
 target_sources(${PROJECT_NAME}_lib_unittests
     PRIVATE
-        # CAEFinalProject_lib_unittests.cpp
+        CAEFinalProject_lib_unittests.cpp
 )
 target_compile_features(${PROJECT_NAME}_lib_unittests PRIVATE cxx_std_20)
 target_include_directories(${PROJECT_NAME}_lib_unittests

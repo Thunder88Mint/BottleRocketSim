@@ -219,17 +219,6 @@ void BottleRocket::step(double dt)
 }
 
 
-
-
-
-
-
-
-
-
-
-
-
 double BottleRocket::get_water_mass() const
 {
     return waterMass; // kg

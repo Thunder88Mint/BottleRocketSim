@@ -210,7 +210,7 @@ void MainWindow::step_simulation()
     update_GUI_State_labels();
 
     double simulationTime{simulation->get_run_time()};
-    ui->outputCurrentTime->setText(QString::number(simulationTime, 'f', 2) + " sec");
+    ui->outputCurrentTime->setText(QString::number(simulationTime, 'f', 4) + " sec");
 
     check_end_simulation();
 }
@@ -238,6 +238,9 @@ void MainWindow::update_GUI_State_labels()
 {
     ui->outputAltitude->setText(QString::number(rocket->get_altitude(), 'f', 1) + " m");
     ui->outputSpeed->setText(QString::number(rocket->get_velocity(), 'f', 1) + " m/s");
+
+    // double simulationTime{simulation->get_run_time()};
+    // ui->outputCurrentTime->setText(QString::number(simulationTime, 'f', 10) + " sec");
 
     ui->outputPositionZ->setText(QString::number(rocket->get_altitude(), 'f', 2));
     ui->outputVelocityZ->setText(QString::number(rocket->get_velocity(), 'f', 2));

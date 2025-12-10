@@ -1,6 +1,5 @@
 #include "graphics3dvtk.hpp"
 
-
 #include <QVTKOpenGLNativeWidget.h>
 #include <QGridLayout>
 #include <numbers>
@@ -25,7 +24,6 @@ Graphics3dVTK::Graphics3dVTK() {}
 
 void Graphics3dVTK::initialize_graphics(QWidget* container)
 {
-    // Add Graphics View to Container
     mQVtkWidget = new QVTKOpenGLNativeWidget(container);
 
     QGridLayout* layout = new QGridLayout(container);

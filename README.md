@@ -38,4 +38,5 @@ The GUI enables users to:
    ```bash
    git clone https://github.com/Thunder88Mint/BottleRocketSim.git
    ```
-2. run CMake.txt
+2. Build CMakeLists.txt
+3. Run executable
